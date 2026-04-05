@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+<title>كاسبر — اشترك والعب بلا حدود</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060b14;--bg2:#0d1525;--bg3:#111e35;--card:#0f1c30;--border:#1e3a5f;--blue:#1b8ef8;--cyan:#00d4ff;--green:#22d97a;--red:#ff4757;--purple:#a855f7;--gold:#ffd32a;--text:#e8f0fe;--muted:#6b8cba;--accent:linear-gradient(135deg,#1b8ef8,#00d4ff)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.nav{position:sticky;top:0;z-index:1000;background:rgba(6,11,20,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 20px}
+.nav-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:14px;height:60px}
+.nav-logo{font-size:22px;font-weight:900;letter-spacing:3px;background:var(--accent);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-decoration:none;white-space:nowrap}
+.nav-search{flex:1;max-width:360px;display:flex;align-items:center;gap:8px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:0 12px;height:38px}
+.nav-search input{background:none;border:none;outline:none;color:var(--text);font-family:inherit;font-size:14px;width:100%}
+.nav-search input::placeholder{color:var(--muted)}
+.nav-actions{margin-right:auto;display:flex;align-items:center;gap:8px}
+.nav-btn{background:none;border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:inherit;font-size:13px;cursor:pointer;padding:7px 14px;transition:all .2s;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+.nav-btn.primary{background:linear-gradient(135deg,var(--blue),var(--cyan));border:none;color:#fff;font-weight:700}
+.nav-btn.primary:hover{opacity:.9;transform:translateY(-1px)}
+.nav-btn.account{background:rgba(168,85,247,.15);border-color:rgba(168,85,247,.4);color:#c084fc;font-weight:700}
+/* HERO */
+.hero{background:linear-gradient(135deg,#060b14 0%,#0a1628 50%,#06101e 100%);border-bottom:1px solid var(--border);padding:60px 20px 50px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% -10%,rgba(27,142,248,.18) 0%,transparent 65%)}
+.hero-content{position:relative;max-width:800px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(168,85,247,.15);border:1px solid rgba(168,85,247,.3);color:#c084fc;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:1px;margin-bottom:20px}
+.hero h1{font-size:clamp(30px,5vw,54px);font-weight:900;line-height:1.15;margin-bottom:14px}
+.hero h1 span{background:var(--accent);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{color:var(--muted);font-size:16px;margin-bottom:32px;line-height:1.7}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:40px}
+.cta-main{background:linear-gradient(135deg,var(--blue),var(--cyan));border:none;border-radius:12px;color:#fff;font-family:inherit;font-size:16px;font-weight:700;padding:14px 32px;cursor:pointer;transition:all .3s;box-shadow:0 4px 20px rgba(27,142,248,.35)}
+.cta-main:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(27,142,248,.5)}
+.hero-stats{display:flex;justify-content:center;gap:36px;flex-wrap:wrap}
+.hero-stat .num{font-size:26px;font-weight:900;color:var(--cyan)}
+.hero-stat .lbl{font-size:11px;color:var(--muted)}
+/* PLANS */
+.plans-section{max-width:1200px;margin:0 auto;padding:60px 20px}
+.section-heading{text-align:center;margin-bottom:40px}
+.section-heading h2{font-size:28px;font-weight:900;margin-bottom:8px}
+.section-heading p{color:var(--muted);font-size:15px}
+.plans-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.plan-card{background:var(--card);border:2px solid var(--border);border-radius:16px;padding:28px;transition:all .3s;position:relative;cursor:pointer}
+.plan-card:hover{transform:translateY(-4px);border-color:var(--blue);box-shadow:0 8px 30px rgba(27,142,248,.2)}
+.plan-card.popular{border-color:var(--blue);box-shadow:0 0 30px rgba(27,142,248,.2)}
+.popular-badge{position:absolute;top:-12px;right:50%;transform:translateX(50%);background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;font-size:11px;font-weight:700;padding:4px 14px;border-radius:20px;white-space:nowrap}
+.plan-img{width:100%;height:120px;object-fit:cover;border-radius:10px;margin-bottom:16px;display:block}
+.plan-icon{font-size:32px;margin-bottom:12px}
+.plan-name{font-size:20px;font-weight:800;margin-bottom:4px}
+.plan-desc{color:var(--muted);font-size:13px;margin-bottom:16px}
+.plan-price{display:flex;align-items:baseline;gap:4px;margin-bottom:16px}
+.plan-price .amount{font-size:36px;font-weight:900;color:var(--green)}
+.plan-price .period{color:var(--muted);font-size:13px}
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.plan-features li{display:flex;align-items:center;gap:8px;font-size:13px}
+.check{color:var(--green)}
+.plan-btn{width:100%;border:none;border-radius:10px;font-family:inherit;font-size:14px;font-weight:700;padding:13px;cursor:pointer;transition:all .2s;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff}
+.plan-btn:hover{opacity:.9;transform:translateY(-1px)}
+/* SUB TABS */
+.sub-tabs{display:flex;gap:10px;justify-content:center;margin-bottom:28px}
+.sub-tab{background:var(--card);border:2px solid var(--border);border-radius:12px;color:var(--muted);font-family:inherit;font-size:14px;font-weight:700;padding:10px 28px;cursor:pointer;transition:all .2s}
+.sub-tab.active{background:linear-gradient(135deg,var(--blue),var(--cyan));border-color:transparent;color:#fff}
+.game-price-tag{display:inline-block;background:rgba(34,217,122,.15);border:1px solid rgba(34,217,122,.3);color:var(--green);font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:8px}
+/* GAMES */
+.section{max-width:1400px;margin:0 auto;padding:32px 20px}
+.section-title{font-size:20px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border)}
+.cats{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.cat-btn{flex-shrink:0;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:8px 18px;color:var(--text);font-family:inherit;font-size:13px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.cat-btn:hover,.cat-btn.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.game-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:all .25s;cursor:pointer}
+.game-card:hover{transform:translateY(-4px);border-color:var(--blue);box-shadow:0 8px 30px rgba(27,142,248,.2)}
+.game-img{width:100%;aspect-ratio:16/9;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:40px;min-height:112px;overflow:hidden}
+.game-img img{width:100%;height:100%;object-fit:cover}
+.game-info{padding:12px}
+.game-name{font-size:14px;font-weight:700;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.game-cat{font-size:11px;color:var(--muted);margin-bottom:8px}
+.game-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.included-badge{font-size:11px;font-weight:700;color:var(--green);display:flex;align-items:center;gap:3px}
+.play-btn{background:var(--blue);border:none;border-radius:8px;color:#fff;font-family:inherit;font-size:11px;font-weight:700;padding:6px 12px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.play-btn:hover{background:#1577d0}
+.empty-state{grid-column:1/-1;text-align:center;padding:80px 20px;color:var(--muted)}
+.empty-state .icon{font-size:60px;margin-bottom:16px}
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:3000;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:16px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;transform:scale(.95);transition:transform .3s}
+.modal-overlay.open .modal{transform:scale(1)}
+.modal-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-header h2{font-size:20px;font-weight:700}
+.modal-body{padding:24px}
+.close-btn{background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.close-btn:hover{background:var(--bg3);color:var(--text)}
+.form-group{margin-bottom:16px}
+.form-label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.form-input{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:inherit;font-size:14px;padding:10px 14px;outline:none;transition:border-color .2s}
+.form-input:focus{border-color:var(--blue)}
+select.form-input option{background:var(--bg2)}
+/* PAY METHOD CARDS */
+.pay-methods{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.pay-card{background:var(--bg3);border:2px solid var(--border);border-radius:12px;padding:16px;text-align:center;cursor:pointer;transition:all .2s}
+.pay-card:hover{border-color:var(--blue)}
+.pay-card.selected{border-color:var(--blue);background:rgba(27,142,248,.1)}
+.pay-card .pay-icon{font-size:28px;margin-bottom:6px}
+.pay-card .pay-name{font-size:13px;font-weight:700}
+.pay-card .pay-desc{font-size:11px;color:var(--muted);margin-top:2px}
+/* ZAINCASH INFO */
+.zaincash-box{background:rgba(34,217,122,.08);border:1px solid rgba(34,217,122,.3);border-radius:10px;padding:14px;margin-bottom:16px}
+.zaincash-num{font-size:20px;font-weight:900;color:var(--green);letter-spacing:2px;text-align:center;margin:8px 0}
+/* SUMMARY */
+.sub-summary{background:var(--bg3);border-radius:10px;padding:16px;margin-bottom:20px}
+.sub-summary h3{font-size:13px;color:var(--muted);margin-bottom:12px}
+.sub-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+.sub-divider{height:1px;background:var(--border);margin:10px 0}
+.sub-total{display:flex;justify-content:space-between;font-size:16px;font-weight:700}
+.sub-total span:last-child{color:var(--green)}
+.submit-btn{width:100%;background:var(--green);border:none;border-radius:10px;color:#000;font-family:inherit;font-size:15px;font-weight:700;padding:14px;cursor:pointer;transition:all .2s}
+.submit-btn:hover{background:#1bc96a;transform:translateY(-1px)}
+.submit-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+/* SUCCESS */
+.success-modal{background:var(--bg2);border:1px solid var(--green);border-radius:16px;width:100%;max-width:420px;padding:36px;text-align:center;transform:scale(.95);transition:transform .3s}
+.modal-overlay.open .success-modal{transform:scale(1)}
+.success-icon{font-size:60px;margin-bottom:16px}
+.success-modal h2{font-size:24px;font-weight:700;margin-bottom:8px;color:var(--green)}
+.success-modal p{color:var(--muted);font-size:14px;margin-bottom:6px}
+.sub-number{font-size:22px;font-weight:900;color:var(--cyan)}
+.continue-btn{margin-top:20px;width:100%;background:#25D366;border:none;border-radius:10px;color:#fff;font-family:inherit;font-size:15px;font-weight:700;padding:13px;cursor:pointer;transition:all .2s}
+/* GAME DETAIL */
+.game-detail-modal{background:var(--bg2);border:1px solid var(--border);border-radius:16px;width:100%;max-width:600px;max-height:90vh;overflow-y:auto;transform:scale(.95);transition:transform .3s}
+.game-detail-img{width:100%;aspect-ratio:16/9;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:80px;border-radius:16px 16px 0 0;overflow:hidden}
+.game-detail-img img{width:100%;height:100%;object-fit:cover}
+.game-detail-body{padding:24px}
+.game-detail-title{font-size:22px;font-weight:700;margin-bottom:4px}
+.game-detail-cat{font-size:13px;color:var(--muted);margin-bottom:12px}
+.game-detail-desc{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:20px}
+.game-included-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(34,217,122,.12);border:1px solid rgba(34,217,122,.3);color:var(--green);padding:6px 14px;border-radius:8px;font-size:13px;font-weight:700;margin-bottom:16px}
+.game-detail-play{width:100%;background:linear-gradient(135deg,var(--blue),var(--cyan));border:none;border-radius:10px;color:#fff;font-family:inherit;font-size:15px;font-weight:700;padding:14px;cursor:pointer;transition:all .2s}
+/* TOAST */
+.toast-container{position:fixed;bottom:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 16px;font-size:13px;min-width:220px;max-width:300px;animation:toastIn .3s ease;box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.toast.success{border-color:var(--green)}.toast.error{border-color:var(--red)}
+@keyframes toastIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+.footer{background:var(--bg2);border-top:1px solid var(--border);text-align:center;padding:24px 20px;color:var(--muted);font-size:13px;margin-top:40px}
+.footer a{color:var(--blue);text-decoration:none}
+@media(max-width:900px){.plans-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.nav-btn:not(.primary):not(.account){display:none}.hero{padding:40px 16px 36px}.games-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}.toast-container{left:16px;right:16px}.toast{min-width:unset}}
+</style>
+
+</head>
+<body>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+<script>
+var firebaseConfig={apiKey:"AIzaSyB-UH0PQPeyQvvK8iSVdxw8krmkq0b85uw",authDomain:"casper-store-7019c.firebaseapp.com",databaseURL:"https://casper-store-7019c-default-rtdb.firebaseio.com",projectId:"casper-store-7019c",storageBucket:"casper-store-7019c.firebasestorage.app",messagingSenderId:"782862642404",appId:"1:782862642404:web:7fc241204e7aaeb1da10f1"};
+var db=null;
+try{firebase.initializeApp(firebaseConfig);db=firebase.database();}catch(e){console.error('Firebase init:',e);}
+function toArr(v){if(!v)return[];if(Array.isArray(v))return v.filter(function(x){return x!=null;});if(typeof v==='object')return Object.values(v).filter(function(x){return x!=null;});return[];}
+function fbRef(p){try{return db?db.ref(p):null;}catch(e){return null;}}
+function fbSave(col,data){try{var r=fbRef('casper/'+col);if(r)r.set(data);}catch(e){}try{localStorage.setItem('vapor_'+col,JSON.stringify(data));}catch(e){}}
+function fbLoad(col){try{var r=fbRef('casper/'+col);if(r)return r.get().then(function(s){return s.exists()?toArr(s.val()):[];}).catch(function(){return toArr(JSON.parse(localStorage.getItem('vapor_'+col)||'null'));});}catch(e){}return Promise.resolve(toArr(JSON.parse(localStorage.getItem('vapor_'+col)||'null')));}
+function fbListen(col,cb){try{var r=fbRef('casper/'+col);if(r){r.on('value',function(s){cb(s.exists()?toArr(s.val()):[]);});return;}cb(toArr(JSON.parse(localStorage.getItem('vapor_'+col)||'null')));}catch(e){cb([]);}}
+function lsGet(k){try{var d=localStorage.getItem(k);return d?JSON.parse(d):null;}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+</script>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">👻 كاسبر</a>
+    <div class="nav-search">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="ابحث عن لعبة...">
+    </div>
+    <div class="nav-actions">
+      <a href="#" class="nav-btn account" onclick="openLoginModal()">👤 تسجيل الدخول</a>
+      <button class="nav-btn primary" onclick="document.getElementById('plansSection').scrollIntoView({behavior:'smooth'})">اشترك الآن</button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🎮 منصة كاسبر للألعاب</div>
+    <h1>العب <span>بلا حدود</span><br>باشتراك شهري واحد</h1>
+    <p>وصول فوري لمئات الألعاب — ادفع عبر رصيد زين كاش — بدون إعلانات</p>
+    <div class="hero-cta">
+      <button class="cta-main" onclick="document.getElementById('plansSection').scrollIntoView({behavior:'smooth'})">اختر باقتك ←</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num" id="statGames">0</div><div class="lbl">لعبة مشمولة</div></div>
+      <div class="hero-stat"><div class="num" id="statSubs">0</div><div class="lbl">مشترك نشط</div></div>
+      <div class="hero-stat"><div class="num">٢٤/٧</div><div class="lbl">دعم فني</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="plans-section" id="plansSection">
+  <div class="section-heading">
+    <h2>💎 اشترك بطريقتك</h2>
+    <p>اختر باقة كاملة أو اشترك بلعبة واحدة فقط</p>
+  </div>
+  <div class="sub-tabs">
+    <button class="sub-tab active" id="tabPlans" onclick="switchSubTab('plans')">📦 الباقات</button>
+    <button class="sub-tab" id="tabGames" onclick="switchSubTab('games')">🎮 لعبة واحدة</button>
+  </div>
+  <div id="subTabPlans">
+    <div class="plans-grid" id="plansGrid"></div>
+  </div>
+  <div id="subTabGames" style="display:none">
+    <p style="text-align:center;color:var(--muted);font-size:14px;margin-bottom:24px">اشترك بأي لعبة تريدها بسعرها المحدد</p>
+    <div class="games-grid" id="singleGamesGrid"></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">🎮 الفئات</div>
+  <div class="cats" id="catsContainer"></div>
+</div>
+
+<div class="section" id="gamesSection" style="padding-top:0">
+  <div class="section-title">🔥 الألعاب المشمولة</div>
+  <div class="games-grid" id="gamesGrid">
+    <div class="empty-state"><div class="icon">🎮</div><h3>لا توجد ألعاب بعد</h3><p>سيقوم المسؤول بإضافة الألعاب قريباً</p></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>© 2025 كاسبر — منصة الاشتراك في العالم العربي</p>
+  <p style="margin-top:8px"><a href="#" onclick="openSupport();return false">🎧 الدعم الفني</a> &nbsp;|&nbsp; <a href="user.html">👤 حسابي</a></p>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>👤 تسجيل الدخول</h2>
+      <button class="close-btn" onclick="closeLoginModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">رقم الهاتف المشترك</label>
+        <input class="form-input" id="loginPhone" type="tel" placeholder="07XXXXXXXXX">
+      </div>
+      <button class="submit-btn" onclick="loginUser()">دخول</button>
+      <p style="text-align:center; margin-top:15px; font-size:13px; color:var(--muted)">
+        ليس لديك اشتراك؟ <a href="#" onclick="closeLoginModal(); openSubModal();" style="color:var(--blue)">اشترك الآن</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- SUBSCRIBE MODAL -->
+<div class="modal-overlay" id="subModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="subModalTitle">🚀 اشتراك جديد</h2>
+      <button class="close-btn" onclick="closeSubModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="sub-summary" id="planSummary">
+        <h3>الباقة المختارة</h3>
+        <div class="sub-row"><span id="summaryPlan">الباقة الأساسية</span><span id="summaryPrice" style="color:var(--green);font-weight:700">5,000 د.ع</span></div>
+        <div class="sub-row"><span>المدة</span><span id="summaryPeriod">شهر واحد</span></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">الاسم الكامل *</label>
+        <input class="form-input" id="custName" type="text" placeholder="محمد علي">
+      </div>
+      <div class="form-group">
+        <label class="form-label">رقم الجوال *</label>
+        <input class="form-input" id="custPhone" type="tel" placeholder="07XXXXXXXXX">
+      </div>
+      <button class="submit-btn" id="submitBtn" onclick="submitSub()">✅ إرسال الطلب</button>
+    </div>
+  </div>
+</div>
+
+<!-- GAME DETAIL MODAL -->
+<div class="modal-overlay" id="gameDetailModal">
+  <div class="game-detail-modal">
+    <div class="game-detail-img" id="detailImg"></div>
+    <div class="game-detail-body">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+        <h2 class="game-detail-title" id="detailTitle"></h2>
+        <button class="close-btn" onclick="closeGameDetail()">✕</button>
+      </div>
+      <div class="game-detail-cat" id="detailCat"></div>
+      <div class="game-included-tag">✓ مشمول في جميع الباقات</div>
+      <div class="game-detail-desc" id="detailDesc"></div>
+      <button class="game-detail-play" onclick="handlePlay(currentDetailGame&&currentDetailGame.id)">▶ العب الآن</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+var firebaseConfig={apiKey:"AIzaSyB-UH0PQPeyQvvK8iSVdxw8krmkq0b85uw",authDomain:"casper-store-7019c.firebaseapp.com",databaseURL:"https://casper-store-7019c-default-rtdb.firebaseio.com",projectId:"casper-store-7019c",storageBucket:"casper-store-7019c.firebasestorage.app",messagingSenderId:"782862642404",appId:"1:782862642404:web:7fc241204e7aaeb1da10f1"};
+// دوال Firebase الأساسية
+
+// نظام التحقق من الاشتراك
+var currentUser = lsGet('casper_user');
+
+function checkSubscription(phone) {
+    return (fbRef('casper/subscriptions/' + phone)||{get:function(){return Promise.resolve({exists:function(){return false;},val:function(){return null;}});}})
+.get().then(function(snapshot) {
+        if (snapshot.exists()) {
+            var subData = snapshot.val();
+            // التحقق من أن الاشتراك فعال (active)
+            if (subData.status === 'active') {
+                return true;
+            }
+        }
+        return false;
+    }).catch(function() {
+        return false;
+    });
+}
+
+function handlePlay(gameId) {
+    if (!currentUser || !currentUser.phone) {
+        showToast('يرجى تسجيل الدخول أولاً للعب', 'error');
+        openLoginModal();
+        return;
+    }
+    fbLoad('access').then(function(list) {
+        if(!Array.isArray(list))list=[];
+        var phone=currentUser.phone.replace(/[^0-9]/g,'');
+        var acc=list.find(function(a){
+            if(!a||!a.phone)return false;
+            var ap=a.phone.replace(/[^0-9]/g,'');
+            return (ap===phone||ap.endsWith(phone)||phone.endsWith(ap)) && a.status==='active' && new Date(a.expiresAt)>new Date();
+        });
+        if(acc){
+            var games=acc.games||[];
+            if(!gameId||games.length===0||games.includes(gameId)){
+                var allG=allGames.find(function(g){return g.id===gameId;});
+                if(allG&&allG.gameUrl){
+                    showToast('▶ جاري فتح '+allG.name,'success');
+                    setTimeout(function(){window.open(allG.gameUrl,'_blank');},400);
+                } else {
+                    showToast('⏳ هذه اللعبة ستُضاف قريباً','success');
+                }
+            } else {
+                showToast('هذه اللعبة غير مشمولة في اشتراكك','error');
+            }
+        } else {
+            showToast('يجب أن يكون لديك اشتراك نشط للعب 🔒','error');
+            setTimeout(function(){openSubModal(null);},1000);
+        }
+    }).catch(function(){
+        showToast('تعذر التحقق من الاشتراك، حاول مرة أخرى','error');
+    });
+}
+
+function loginUser() {
+    var phone = document.getElementById('loginPhone').value.trim();
+    if (!phone || phone.length < 7) {
+        showToast('يرجى إدخال رقم هاتف صحيح', 'error');
+        return;
+    }
+    var btn=document.querySelector('#loginModal .submit-btn');
+    if(btn){btn.disabled=true;btn.textContent='جاري التحقق...';}
+    fbLoad('access').then(function(list){
+        if(!Array.isArray(list))list=[];
+        var ph=phone.replace(/[^0-9]/g,'');
+        var acc=list.find(function(a){
+            var ap=a.phone.replace(/[^0-9]/g,'');
+            return (ap===ph||ap.endsWith(ph)||ph.endsWith(ap)) && a.status==='active' && new Date(a.expiresAt)>new Date();
+        });
+        if(acc){
+            currentUser={phone:phone,name:acc.name};
+            lsSet('casper_user',currentUser);
+            showToast('✅ مرحباً '+acc.name+'! استمتع باللعب','success');
+            closeLoginModal();
+            updateUI();
+        } else {
+            showToast('هذا الرقم غير مشترك أو انتهى اشتراكه','error');
+            setTimeout(function(){closeLoginModal();openSubModal();},1500);
+        }
+        if(btn){btn.disabled=false;btn.textContent='دخول';}
+    }).catch(function(){
+        showToast('تعذر التحقق، حاول مرة أخرى','error');
+        if(btn){btn.disabled=false;btn.textContent='دخول';}
+    });
+}
+
+function updateUI() {
+    var accountBtn = document.querySelector('.nav-btn.account');
+    if(!accountBtn)return;
+    if (currentUser && currentUser.phone) {
+        accountBtn.innerHTML = '👤 ' + (currentUser.name||currentUser.phone);
+        accountBtn.href='user.html';
+    } else {
+        accountBtn.innerHTML = '👤 تسجيل الدخول';
+        accountBtn.onclick = function(e){e.preventDefault();openLoginModal();};
+    }
+}
+
+// window.onload moved to new init block below
+
+function renderGames(games) {
+    var grid = document.getElementById('gamesGrid');
+    if (!grid) return;
+    if (!games || games.length === 0) {
+        grid.innerHTML = '<div class="empty-state"><div class="icon">🎮</div><h3>لا توجد ألعاب بعد</h3><p>سيقوم المسؤول بإضافة الألعاب قريباً</p></div>';
+        return;
+    }
+    grid.innerHTML = '';
+    games.forEach(function(game) {
+        var card = document.createElement('div');
+        card.className = 'game-card';
+        card.onclick = function() { openGameDetail(game); };
+        var imgHtml = game.image ? '<img src="'+game.image+'" onerror="this.style.display=\'none\'">' : '🎮';
+        card.innerHTML =
+            '<div class="game-img">'+imgHtml+'</div>'+
+            '<div class="game-info">'+
+                '<div class="game-name">'+game.name+'</div>'+
+                '<div class="game-cat">'+(game.category||'')+'</div>'+
+                '<div class="game-bottom">'+
+                    '<span class="included-badge">✓ مشمول</span>'+
+                    '<button class="play-btn" onclick="event.stopPropagation();handlePlay(\''+game.id+'\')">▶ العب</button>'+
+                '</div>'+
+            '</div>';
+        grid.appendChild(card);
+    });
+}
+
+var currentDetailGame = null;
+function openGameDetail(game) {
+    currentDetailGame = game;
+    document.getElementById('detailTitle').innerText = game.name;
+    document.getElementById('detailCat').innerText = game.category;
+    document.getElementById('detailDesc').innerText = game.description || 'لا يوجد وصف متاح.';
+    document.getElementById('detailImg').innerHTML = game.image ? `<img src="${game.image}">` : '🎮';
+    document.getElementById('gameDetailModal').classList.add('open');
+}
+
+function closeGameDetail() {
+    document.getElementById('gameDetailModal').classList.remove('open');
+}
+
+function openLoginModal() {
+    document.getElementById('loginModal').classList.add('open');
+}
+
+function closeLoginModal() {
+    document.getElementById('loginModal').classList.remove('open');
+}
+
+
+
+function closeSubModal() {
+    document.getElementById('subModal').classList.remove('open');
+}
+
+function showToast(msg, type) {
+    var container = document.getElementById('toastContainer');
+    var toast = document.createElement('div');
+    toast.className = 'toast ' + type;
+    toast.innerText = msg;
+    container.appendChild(toast);
+    setTimeout(function() { toast.remove(); }, 3000);
+}
+
+// ===== PLANS =====
+var DEFAULT_PLANS=[
+  {id:'basic',name:'أساسي',price:5000,period:'شهر',icon:'🥉',description:'للمبتدئين',color:'#6b8cba',image:'',features:['وصول أساسي','دعم فني']},
+  {id:'pro',name:'برو',price:10000,period:'شهر',icon:'🥈',description:'الأكثر شعبية',color:'#1b8ef8',image:'',popular:true,features:['وصول كامل','أولوية دعم','جميع الألعاب']},
+  {id:'premium',name:'بريميم',price:18000,period:'شهر',icon:'🥇',description:'للمحترفين',color:'#ffd32a',image:'',features:['كل مميزات برو','ألعاب حصرية','دعم 24/7']},
+];
+var selectedPlan=DEFAULT_PLANS[1];
+var selectedPayMethod='zaincash'; // رصيد زين كاش فقط
+function getPlans(){try{return JSON.parse(localStorage.getItem('casper_plans'))||DEFAULT_PLANS;}catch(e){return DEFAULT_PLANS;}}
+function getWhatsapp(){return localStorage.getItem('casper_whatsapp')||'9647715240130';}
+function getZaincash(){return localStorage.getItem('casper_zaincash')||'07715240130';}
+
+function renderPlansGrid(){
+  var plans=getPlans();
+  var grid=document.getElementById('plansGrid');
+  if(!grid)return;
+  grid.innerHTML=plans.map(function(p){
+    var feat=(p.features||[]).map(function(f){return '<li><span style="color:var(--green)">✓</span> '+f+'</li>';}).join('');
+    var img=p.image?'<img class="plan-img" src="'+p.image+'" onerror="this.style.display=\'none\'">':'';
+    return '<div class="plan-card'+(p.popular?' popular':'')+'" onclick="openSubModal(\''+p.id+'\')" style="cursor:pointer">'+
+      (p.popular?'<div class="popular-badge">⚡ الأشهر</div>':'')+img+
+      '<div class="plan-icon">'+(p.icon||'💎')+'</div>'+
+      '<div class="plan-name">'+p.name+'</div>'+
+      '<div class="plan-desc">'+(p.description||'')+'</div>'+
+      '<div class="plan-price"><span class="amount">'+Number(p.price).toLocaleString()+'</span><span class="period"> IQD/'+(p.period||'شهر')+'</span></div>'+
+      '<ul class="plan-features">'+feat+'</ul>'+
+      '<button class="plan-btn">اشترك الآن</button></div>';
+  }).join('');
+}
+
+// ===== SUB MODAL مع زين كاش =====
+function openSubModal(planId){
+  var plans=getPlans();
+  if(planId){var found=plans.find(function(p){return p.id===planId;});if(found)selectedPlan=found;}
+  else if(!selectedPlan){selectedPlan=plans[0]||DEFAULT_PLANS[0];}
+  // أضف معلومات الباقة للـ modal
+  document.getElementById('summaryPlan').textContent='باقة '+(selectedPlan?selectedPlan.name:'');
+  document.getElementById('summaryPrice').textContent=(selectedPlan?Number(selectedPlan.price).toLocaleString():'')+' IQD';
+  if(document.getElementById('summaryPeriod'))document.getElementById('summaryPeriod').textContent='كل '+(selectedPlan?selectedPlan.period||'شهر':'شهر');
+  // أضف معلومات زين كاش إذا مش موجودة
+  var mb=document.querySelector('#subModal .modal-body');
+  if(mb && !document.getElementById('payMethodSection')){
+    var paySection=
+      '<div id="payMethodSection" class="form-group">'+
+        '<div class="form-label" style="margin-bottom:10px;font-size:13px;font-weight:700">💳 طريقة الدفع</div>'+
+        '<div class="pay-methods">'+
+          '<div class="pay-card selected" id="pm-zaincash" onclick="selectPayMethod(\'zaincash\')">'+
+            '<div class="pay-icon">💚</div>'+
+            '<div class="pay-name">زين كاش</div>'+
+            '<div class="pay-desc">تحويل برقم العملية</div>'+
+          '</div>'+
+          '<div class="pay-card" id="pm-raseed" onclick="selectPayMethod(\'raseed\')">'+
+            '<div class="pay-icon">💰</div>'+
+            '<div class="pay-name">رصيد</div>'+
+            '<div class="pay-desc">تحويل رصيد مباشر</div>'+
+          '</div>'+
+        '</div>'+
+        '<div id="zaincashBox" class="zaincash-box">'+
+          '<div style="font-size:13px;color:var(--muted);margin-bottom:4px">حوّل المبلغ إلى رقم زين كاش:</div>'+
+          '<div class="zaincash-num" id="zaincashNumDisplay">'+getZaincash()+'</div>'+
+          '<div style="font-size:11px;color:var(--muted);text-align:center">ثم أدخل رقم العملية أدناه</div>'+
+        '</div>'+
+        '<div id="raseedBox" style="display:none;background:rgba(255,211,42,.08);border:1px solid rgba(255,211,42,.3);border-radius:10px;padding:14px;margin-bottom:16px">'+
+          '<div style="font-size:13px;color:var(--muted);margin-bottom:4px">حوّل الرصيد إلى الرقم:</div>'+
+          '<div style="font-size:20px;font-weight:900;color:var(--yellow);letter-spacing:2px;text-align:center;margin:8px 0" id="raseedNumDisplay">'+getZaincash()+'</div>'+
+          '<div style="font-size:11px;color:var(--muted);text-align:center">ثم أدخل رقم العملية أدناه</div>'+
+        '</div>'+
+        '<div class="form-group"><label class="form-label" id="txnLabel">رقم عملية زين كاش *</label>'+
+          '<input class="form-input" id="zaincashTxn" type="text" placeholder="TXN123456" dir="ltr"></div>'+
+      '</div>';
+    var nameGroup=mb.querySelector('.form-group');
+    if(nameGroup)mb.insertBefore(document.createRange().createContextualFragment(paySection),nameGroup);
+  }
+  var znEl=document.getElementById('zaincashNumDisplay');
+  if(znEl)znEl.textContent=getZaincash();
+  var rsEl=document.getElementById('raseedNumDisplay');
+  if(rsEl)rsEl.textContent=getZaincash();
+  document.getElementById('subModal').classList.add('open');
+}
+
+function selectPayMethod(method){
+  selectedPayMethod=method;
+  var zc=document.getElementById('pm-zaincash');
+  var rs=document.getElementById('pm-raseed');
+  var zbox=document.getElementById('zaincashBox');
+  var rbox=document.getElementById('raseedBox');
+  var lbl=document.getElementById('txnLabel');
+  if(zc)zc.classList.toggle('selected',method==='zaincash');
+  if(rs)rs.classList.toggle('selected',method==='raseed');
+  if(zbox)zbox.style.display=method==='zaincash'?'block':'none';
+  if(rbox)rbox.style.display=method==='raseed'?'block':'none';
+  if(lbl)lbl.textContent=method==='zaincash'?'رقم عملية زين كاش *':'رقم عملية الرصيد *';
+}
+
+// ===== SUBMIT =====
+function submitSub(){
+  var name=document.getElementById('custName').value.trim();
+  var phone=document.getElementById('custPhone').value.trim();
+  if(!name||!phone){showToast('يرجى تعبئة الاسم والجوال','error');return;}
+  if(!selectedPlan){showToast('اختر باقة أولاً','error');return;}
+  var btn=document.getElementById('submitBtn');
+  btn.disabled=true; btn.textContent='جاري...';
+  setTimeout(function(){
+    var subNum='CSUB'+Date.now().toString().slice(-6);
+    var txn=(document.getElementById('zaincashTxn')&&document.getElementById('zaincashTxn').value.trim())||'';
+    var sub={id:subNum,customer:name,phone:phone,plan:selectedPlan.id,planName:selectedPlan.name,
+      amount:selectedPlan.price,payMethod:selectedPayMethod,payMethodLabel:selectedPayMethod==='raseed'?'رصيد':'زين كاش',zaincashTxn:txn,
+      isGame:selectedPlan.isGame||false,gameId:selectedPlan.gameId||null,
+      status:'pending',date:new Date().toISOString(),read:false};
+    // حفظ في Firebase
+    fbLoad('subs').then(function(subs){
+      if(!Array.isArray(subs))subs=[];
+      subs.unshift(sub);
+      fbSave('subs',subs);
+      lsSet('vapor_subs',subs);
+    });
+    closeSubModal();
+    showToast('✅ تم استلام طلبك #'+subNum+' — سيتم تفعيله قريباً','success');
+    // مسح الحقول
+    document.getElementById('custName').value='';
+    document.getElementById('custPhone').value='';
+    if(document.getElementById('zaincashTxn'))document.getElementById('zaincashTxn').value='';
+    btn.disabled=false; btn.textContent='✅ إرسال الطلب';
+    selectedPayMethod='zaincash';
+  },600);
+}
+
+// ===== SUPPORT =====
+function openSupport(){
+  var wa=getWhatsapp();
+  var msg=encodeURIComponent(localStorage.getItem('casper_support_msg')||'مرحباً، أحتاج مساعدة بخصوص كاسبر');
+  window.open('https://wa.me/'+wa.replace(/[^0-9]/g,'')+'?text='+msg,'_blank');
+}
+
+// ===== الفئات والبحث =====
+var currentCat='all';
+var allGames=[];
+
+function renderCategories(){
+  var cats=['all'];
+  allGames.filter(function(g){return g.active!==false&&g.category;}).forEach(function(g){if(!cats.includes(g.category))cats.push(g.category);});
+  var el=document.getElementById('catsContainer');
+  if(!el)return;
+  el.innerHTML=cats.map(function(cat){
+    return '<button class="cat-btn'+(cat===currentCat?' active':'')+'" onclick="filterCat(this,\''+cat+'\')">'+(cat==='all'?'الكل':cat)+'</button>';
+  }).join('');
+}
+
+function filterCat(btn,cat){
+  currentCat=cat;
+  document.querySelectorAll('.cat-btn').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+  var search=document.getElementById('searchInput');
+  renderGamesFiltered(search?search.value:'');
+}
+
+function renderGamesFiltered(search){
+  search=search||'';
+  var f=allGames.filter(function(g){return g.active!==false;});
+  if(currentCat!=='all')f=f.filter(function(g){return g.category===currentCat;});
+  if(search.trim()){var q=search.toLowerCase();f=f.filter(function(g){return g.name.toLowerCase().includes(q)||(g.category||'').toLowerCase().includes(q);});}
+  renderGames(f);
+}
+
+// ===== INIT =====
+function switchSubTab(tab){
+  document.getElementById('subTabPlans').style.display=tab==='plans'?'block':'none';
+  document.getElementById('subTabGames').style.display=tab==='games'?'block':'none';
+  document.getElementById('tabPlans').classList.toggle('active',tab==='plans');
+  document.getElementById('tabGames').classList.toggle('active',tab==='games');
+}
+
+function renderSingleGames(){
+  var grid=document.getElementById('singleGamesGrid');
+  if(!grid)return;
+  var paidGames=allGames.filter(function(g){return g.active!==false&&g.price&&g.price>0;});
+  if(!paidGames.length){
+    grid.innerHTML='<div class="empty-state"><div class="icon">🎮</div><h3>لا توجد ألعاب بأسعار منفردة</h3><p>تواصل مع الإدارة</p></div>';
+    return;
+  }
+  grid.innerHTML='';
+  paidGames.forEach(function(game){
+    var card=document.createElement('div');
+    card.className='game-card';
+    card.onclick=function(){openGameDetail(game);};
+    var imgHtml=game.image?'<img src="'+game.image+'" onerror="this.style.display=\'none\'">': (game.emoji||'🎮');
+    card.innerHTML='<div class="game-img">'+imgHtml+'</div>'+
+      '<div class="game-info">'+
+        '<div class="game-name">'+game.name+'</div>'+
+        '<div class="game-cat">'+(game.category||'')+'</div>'+
+        '<div class="game-price-tag">'+Number(game.price).toLocaleString()+' IQD</div>'+
+        '<div class="game-bottom">'+
+          '<button class="play-btn" style="width:100%;background:var(--green);color:#000" onclick="event.stopPropagation();openGameSubModal(\''+game.id+'\')">🛒 اشترك</button>'+
+        '</div>'+
+      '</div>';
+    grid.appendChild(card);
+  });
+}
+
+function openGameSubModal(gameId){
+  var game=allGames.find(function(g){return g.id===gameId;});
+  if(!game)return;
+  selectedPlan={id:'game_'+game.id,name:game.name,price:game.price||0,period:'شهر',isGame:true,gameId:game.id};
+  document.getElementById('subModalTitle').textContent='🎮 اشتراك: '+game.name;
+  document.getElementById('summaryPlan').textContent=game.name;
+  document.getElementById('summaryPrice').textContent=Number(game.price).toLocaleString()+' IQD';
+  if(document.getElementById('summaryPeriod'))document.getElementById('summaryPeriod').textContent='شهر واحد';
+  var znEl=document.getElementById('zaincashNumDisplay');
+  if(znEl)znEl.textContent=getZaincash();
+  document.getElementById('subModal').classList.add('open');
+}
+
+window.onload=function(){
+  // تحميل الإعدادات من Firebase
+  fbListen('settings',function(data){
+    if(data&&typeof data==='object'){Object.keys(data).forEach(function(k){localStorage.setItem('casper_'+k,data[k]);});}
+  });
+  // تحميل الباقات
+  document.getElementById('plansGrid').innerHTML='<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted)">⏳ جاري تحميل الباقات...</div>';
+  fbListen('plans',function(data){
+    if(data&&data.length){localStorage.setItem('casper_plans',JSON.stringify(data));}
+    renderPlansGrid();
+  });
+  setTimeout(function(){if(document.getElementById('plansGrid').innerHTML.includes('⏳'))renderPlansGrid();},4000);
+  // تحميل الألعاب
+  function applyGames(data){
+    var arr=toArr(data);
+    if(arr.length){allGames=arr;lsSet('vapor_games',allGames);}
+    else{allGames=toArr(lsGet('vapor_games'));}
+    renderCategories();
+    renderGamesFiltered('');
+    renderSingleGames();
+    document.getElementById('statGames').innerText=allGames.filter(function(g){return g.active!==false;}).length;
+  }
+  // عرض من localStorage فوراً
+  applyGames(lsGet('vapor_games'));
+  // ثم استمع للتحديثات من Firebase
+  fbListen('games',function(data){applyGames(data);});
+  // الإحصاءات
+  fbLoad('access').then(function(data){
+    var list=toArr(data);
+    var active=list.filter(function(a){return a.status==='active'&&new Date(a.expiresAt)>new Date();}).length;
+    document.getElementById('statSubs').innerText=active;
+  });
+  // بحث
+  var si=document.getElementById('searchInput');
+  if(si)si.addEventListener('input',function(e){renderGamesFiltered(e.target.value);});
+  // تحديث UI
+  updateUI();
+};
+</script>
+</body>
+</html>

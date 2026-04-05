@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+<title>كاسبر — لوحة التحكم</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060b14;--bg2:#0a1220;--bg3:#0d1828;--card:#0f1c30;--border:#1a3050;--blue:#1b8ef8;--cyan:#00d4ff;--green:#22d97a;--red:#ff4757;--yellow:#ffd32a;--text:#e8f0fe;--muted:#5a7fa8;--sidebar-w:240px}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex}
+.sidebar{width:var(--sidebar-w);background:var(--bg2);border-left:1px solid var(--border);height:100vh;position:fixed;top:0;right:0;z-index:200;display:flex;flex-direction:column;overflow-y:auto;transition:transform .3s}
+.sidebar-logo{padding:20px;border-bottom:1px solid var(--border);font-size:20px;font-weight:900;letter-spacing:3px;background:linear-gradient(135deg,#1b8ef8,#00d4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sidebar-logo span{font-size:11px;color:var(--muted);font-weight:400;letter-spacing:1px;display:block;-webkit-text-fill-color:var(--muted)}
+.sidebar-menu{padding:12px 0;flex:1}
+.menu-group{padding:8px 16px 4px;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px}
+.menu-item{display:flex;align-items:center;gap:10px;padding:11px 20px;cursor:pointer;transition:all .15s;border-right:3px solid transparent;font-size:14px;color:var(--muted);user-select:none}
+.menu-item:hover{color:var(--text);background:rgba(27,142,248,.08)}
+.menu-item.active{color:var(--blue);background:rgba(27,142,248,.12);border-right-color:var(--blue)}
+.sidebar-footer{padding:16px;border-top:1px solid var(--border)}
+.store-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:rgba(27,142,248,.15);border:1px solid var(--blue);border-radius:8px;color:var(--blue);font-family:inherit;font-size:13px;font-weight:700;padding:10px;cursor:pointer;width:100%;text-decoration:none;transition:all .2s}
+.store-btn:hover{background:var(--blue);color:#fff}
+.topbar{position:fixed;top:0;right:var(--sidebar-w);left:0;height:60px;z-index:100;background:rgba(6,11,20,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.topbar-title{font-size:16px;font-weight:700}
+.hamburger{display:none;background:none;border:1px solid var(--border);border-radius:8px;padding:7px 10px;cursor:pointer;color:var(--text);font-size:16px}
+.main{margin-right:var(--sidebar-w);margin-top:60px;padding:24px;flex:1;min-width:0}
+.page{display:none}.page.active{display:block}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;right:0;width:4px;height:100%;border-radius:0 12px 12px 0}
+.stat-card.blue::before{background:var(--blue)}.stat-card.green::before{background:var(--green)}.stat-card.cyan::before{background:var(--cyan)}.stat-card.yellow::before{background:var(--yellow)}.stat-card.red::before{background:var(--red)}
+.stat-icon{font-size:28px;margin-bottom:10px}.stat-value{font-size:26px;font-weight:900;line-height:1}.stat-label{font-size:12px;color:var(--muted);margin-top:4px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+.sec-head h2{font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px}
+.btn{background:var(--blue);border:none;border-radius:8px;color:#fff;font-family:inherit;font-size:13px;font-weight:700;padding:8px 16px;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:#1577d0;transform:translateY(-1px)}
+.btn.green{background:var(--green);color:#000}.btn.green:hover{background:#1bc96a}
+.btn.red{background:var(--red)}.btn.red:hover{background:#e03a48}
+.btn.outline{background:transparent;border:1px solid var(--border);color:var(--text)}.btn.outline:hover{border-color:var(--blue);color:var(--blue)}
+.btn.sm{padding:5px 10px;font-size:12px}
+.table-wrap{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.table-toolbar{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.search-input{background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:inherit;font-size:13px;padding:7px 12px;outline:none;width:200px}
+.search-input:focus{border-color:var(--blue)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{padding:12px 14px;text-align:right;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);white-space:nowrap;background:var(--bg3)}
+td{padding:12px 14px;border-bottom:1px solid rgba(26,48,80,.5);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(27,142,248,.04)}
+.td-actions{display:flex;gap:6px;flex-wrap:wrap}
+.status-badge{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}
+.status-badge.pending{background:rgba(255,211,42,.15);color:var(--yellow)}
+.status-badge.completed{background:rgba(34,217,122,.15);color:var(--green)}
+.status-badge.cancelled{background:rgba(255,71,87,.15);color:var(--red)}
+.empty-row td{text-align:center;padding:50px 20px;color:var(--muted)}
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:16px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;transform:scale(.95);transition:transform .3s}
+.modal-overlay.open .modal{transform:scale(1)}
+.modal-header{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--bg2);z-index:1}
+.modal-header h2{font-size:18px;font-weight:700}
+.close-x{background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;padding:4px 8px;border-radius:6px}
+.close-x:hover{background:var(--bg3);color:var(--text)}
+.modal-body{padding:22px}
+.form-footer{padding:16px 22px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end}
+.form-group{margin-bottom:16px}
+.form-label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:500}
+.form-control{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:inherit;font-size:14px;padding:9px 12px;outline:none;transition:border-color .2s}
+.form-control:focus{border-color:var(--blue)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* ORDERS */
+.order-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px;transition:border-color .2s}
+.order-card.unread{border-color:var(--blue)}
+.order-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.order-id{font-size:15px;font-weight:700}
+.order-date{font-size:12px;color:var(--muted)}
+.order-customer{font-size:13px;color:var(--muted);margin-bottom:8px;line-height:1.8}
+.order-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.order-total-badge{font-size:15px;font-weight:900;color:var(--green)}
+.order-actions{display:flex;gap:8px;flex-wrap:wrap}
+.new-badge{background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;margin-right:6px;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+/* ACCESS */
+.access-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:14px}
+.access-card.expired{border-color:var(--red);opacity:.7}
+.access-card.expiring{border-color:var(--yellow)}
+.access-card.active-ac{border-color:var(--green)}
+.access-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.access-user{display:flex;align-items:center;gap:10px}
+.access-avatar{width:40px;height:40px;background:linear-gradient(135deg,#1b8ef8,#00d4ff);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.access-name{font-weight:700;font-size:15px}.access-phone{font-size:12px;color:var(--muted)}
+.access-badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px}
+.access-badge.active-b{background:rgba(34,217,122,.15);color:var(--green)}
+.access-badge.expired-b{background:rgba(255,71,87,.15);color:var(--red)}
+.access-badge.expiring-b{background:rgba(255,211,42,.15);color:var(--yellow)}
+.access-timer{font-size:18px;font-weight:900;color:var(--cyan);margin-bottom:6px}
+.access-games{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.access-game-tag{background:rgba(27,142,248,.1);border:1px solid rgba(27,142,248,.2);color:var(--blue);font-size:11px;padding:3px 9px;border-radius:20px}
+.access-footer{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.game-check-item{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:8px 10px;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:13px;transition:all .2s}
+.game-check-item:hover{border-color:var(--blue)}
+.game-check-item.checked{background:rgba(27,142,248,.1);border-color:var(--blue);color:var(--blue)}
+/* EMOJI */
+.emoji-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.emoji-opt{width:38px;height:38px;border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;transition:all .15s;background:var(--bg3)}
+.emoji-opt:hover,.emoji-opt.selected{border-color:var(--blue);background:rgba(27,142,248,.15)}
+/* IMAGE UPLOAD */
+.img-upload-box{width:100%;aspect-ratio:16/9;background:var(--bg3);border:2px dashed var(--border);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;min-height:100px}
+.img-upload-box:hover{border-color:var(--blue)}
+.img-upload-box img.preview-img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.img-overlay{position:absolute;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;color:#fff;font-size:13px;font-weight:700}
+.img-upload-box:hover .img-overlay{opacity:1}
+/* PLANS PAGE */
+.plans-grid-admin{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+/* CONFIRM */
+.confirm-modal{background:var(--bg2);border:1px solid var(--border);border-radius:16px;width:100%;max-width:380px;padding:32px;text-align:center;transform:scale(.95);transition:transform .3s}
+.modal-overlay.open .confirm-modal{transform:scale(1)}
+/* LOGIN */
+.admin-login{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:48px 36px;text-align:center;max-width:380px;width:100%}
+.login-logo{font-size:28px;font-weight:900;letter-spacing:3px;background:linear-gradient(135deg,#1b8ef8,#00d4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.login-box h3{font-size:16px;color:var(--muted);margin-bottom:32px;font-weight:400}
+.login-input{width:100%;background:var(--bg3);border:2px solid var(--border);border-radius:12px;color:var(--text);font-family:inherit;font-size:18px;padding:14px;outline:none;text-align:center;letter-spacing:4px;transition:border-color .2s;margin-bottom:12px}
+.login-input:focus{border-color:var(--blue)}
+.login-input.error{border-color:var(--red);animation:shake .3s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.login-submit{width:100%;background:linear-gradient(135deg,var(--blue),var(--cyan));border:none;border-radius:12px;color:#fff;font-family:inherit;font-size:15px;font-weight:700;padding:14px;cursor:pointer;transition:all .2s}
+.login-err{color:var(--red);font-size:13px;margin-top:8px;min-height:20px}
+/* TOAST */
+.toast-container{position:fixed;bottom:20px;left:20px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 16px;font-size:13px;min-width:220px;max-width:320px;animation:toastIn .3s ease;box-shadow:0 4px 20px rgba(0,0,0,.5)}
+.toast.success{border-color:var(--green)}.toast.error{border-color:var(--red)}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+/* SIDEBAR OVERLAY */
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:199;display:none}
+.sidebar-overlay.open{display:block}
+@media(max-width:768px){
+  .sidebar{transform:translateX(100%)}.sidebar.open{transform:translateX(0);box-shadow:-10px 0 40px rgba(0,0,0,.6)}
+  .main{margin-right:0;padding:16px}.topbar{right:0}.hamburger{display:flex}
+  .stats-grid{grid-template-columns:1fr 1fr}.form-row{grid-template-columns:1fr}
+}
+@media(max-width:480px){.stats-grid{grid-template-columns:1fr}}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+<script>
+var db=null;
+(function(){
+  var cfg={apiKey:"AIzaSyB-UH0PQPeyQvvK8iSVdxw8krmkq0b85uw",authDomain:"casper-store-7019c.firebaseapp.com",databaseURL:"https://casper-store-7019c-default-rtdb.firebaseio.com",projectId:"casper-store-7019c",storageBucket:"casper-store-7019c.firebasestorage.app",messagingSenderId:"782862642404",appId:"1:782862642404:web:7fc241204e7aaeb1da10f1"};
+  try{if(!firebase.apps.length)firebase.initializeApp(cfg);db=firebase.database();}
+  catch(e){console.error('Firebase:',e);}
+})();
+function toArr(v){if(!v)return[];if(Array.isArray(v))return v.filter(function(x){return x!=null;});if(typeof v==='object')return Object.values(v).filter(function(x){return x!=null;});return[];}
+function fbRef(p){try{return db?db.ref(p):null;}catch(e){return null;}}
+function fbSave(col,data){try{var r=fbRef('casper/'+col);if(r)r.set(data);}catch(e){}try{localStorage.setItem('vapor_'+col,JSON.stringify(data));}catch(e){}}
+function fbLoad(col){try{var r=fbRef('casper/'+col);if(r)return r.get().then(function(s){return s.exists()?toArr(s.val()):[];}).catch(function(){return toArr(JSON.parse(localStorage.getItem('vapor_'+col)||'null'));});}catch(e){}return Promise.resolve(toArr(JSON.parse(localStorage.getItem('vapor_'+col)||'null')));}
+function fbListen(col,cb){try{var r=fbRef('casper/'+col);if(r){r.on('value',function(s){cb(s.exists()?toArr(s.val()):[]);});return;}cb(toArr(JSON.parse(localStorage.getItem('vapor_'+col)||'null')));}catch(e){cb([]);}}
+function lsGet(k){try{var d=localStorage.getItem(k);return d?JSON.parse(d):null;}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+</script>
+</head>
+<body>
+
+
+<script>
+function fbRef(p){try{return db?db.ref(p):null;}catch(e){return null;}}
+function fbSave(col,data){try{var r=fbRef('casper/'+col);if(r)r.set(data);}catch(e){}try{localStorage.setItem('vapor_'+col,JSON.stringify(data));}catch(e){}}
+function fbLoad(col){try{var r=fbRef('casper/'+col);if(r)return r.get().then(function(s){return s.exists()?toArr(s.val()):[];}).catch(function(){return toArr(JSON.parse(localStorage.getItem('vapor_'+col)||'null'));});}catch(e){}return Promise.resolve(toArr(JSON.parse(localStorage.getItem('vapor_'+col)||'null')));}
+function fbListen(col,cb){try{var r=fbRef('casper/'+col);if(r){r.on('value',function(s){cb(s.exists()?toArr(s.val()):[]);});return;}cb(toArr(JSON.parse(localStorage.getItem('vapor_'+col)||'null')));}catch(e){cb([]);}}
+function lsGet(k){try{var d=localStorage.getItem(k);return d?JSON.parse(d):null;}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+</script>
+
+<!-- LOGIN -->
+<div class="admin-login" id="adminLogin">
+  <div class="login-box">
+    <div class="login-logo">👻 كاسبر</div>
+    <h3>لوحة التحكم — دخول المسؤول</h3>
+    <input class="login-input" id="adminPass" type="password" placeholder="••••••••" maxlength="30" onkeydown="if(event.key==='Enter')checkAdminPass()">
+    <div class="login-err" id="loginErr"></div>
+    <button class="login-submit" onclick="checkAdminPass()" style="margin-top:12px">🔓 دخول</button>
+  </div>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">👻 كاسبر<span>لوحة التحكم</span></div>
+  <nav class="sidebar-menu">
+    <div class="menu-group">الرئيسية</div>
+    <div class="menu-item active" onclick="showPage('dashboard',this)">📊 <span>لوحة الإحصاءات</span></div>
+    <div class="menu-item" onclick="showPage('orders',this)">📦 <span>الطلبات</span><span id="ordersBadge" style="background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:10px;margin-right:auto;display:none">0</span></div>
+    <div class="menu-group">المتجر</div>
+    <div class="menu-item" onclick="showPage('games',this)">🎮 <span>إدارة الألعاب</span></div>
+    <div class="menu-item" onclick="showPage('add-game',this)">➕ <span>إضافة لعبة</span></div>
+    <div class="menu-group">الوصول</div>
+    <div class="menu-item" onclick="showPage('access',this)">🔑 <span>المشتركون</span></div>
+    <div class="menu-group">النظام</div>
+    <div class="menu-item" onclick="showPage('plans',this)">💎 <span>الباقات والأسعار</span></div>
+    <div class="menu-item" onclick="showPage('settings',this)">⚙️ <span>الإعدادات</span></div>
+  </nav>
+  <div class="sidebar-footer">
+    <a class="store-btn" href="index.html" target="_blank">🛒 عرض المتجر ↗</a>
+  </div>
+</aside>
+
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="hamburger" onclick="toggleSidebar()">☰</button>
+    <span class="topbar-title" id="topbarTitle">لوحة الإحصاءات</span>
+  </div>
+  <div style="display:flex;gap:10px">
+    <button class="btn outline" onclick="showPage('add-game',document.querySelector('[onclick*=add-game]'))">+ إضافة لعبة</button>
+  </div>
+</header>
+
+<main class="main">
+
+<!-- DASHBOARD -->
+<div class="page active" id="page-dashboard">
+  <div class="stats-grid">
+    <div class="stat-card blue"><div class="stat-icon">💰</div><div class="stat-value" id="stat-revenue">0</div><div class="stat-label">الإيرادات (IQD)</div></div>
+    <div class="stat-card green"><div class="stat-icon">📦</div><div class="stat-value" id="stat-orders">0</div><div class="stat-label">إجمالي الطلبات</div></div>
+    <div class="stat-card cyan"><div class="stat-icon">🎮</div><div class="stat-value" id="stat-games">0</div><div class="stat-label">الألعاب المتاحة</div></div>
+    <div class="stat-card yellow"><div class="stat-icon">🔑</div><div class="stat-value" id="stat-active">0</div><div class="stat-label">مشتركون نشطون</div></div>
+    <div class="stat-card red"><div class="stat-icon">⏳</div><div class="stat-value" id="stat-pending">0</div><div class="stat-label">بانتظار التفعيل</div></div>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px">
+    <button class="btn outline" onclick="sendAllExpiryNotifs()">📲 إشعار المنتهين</button>
+    <button class="btn outline" onclick="showPage('settings',document.querySelector('[onclick*=settings]'))">⚙️ الإعدادات</button>
+    <button class="btn outline" onclick="window.open('user.html','_blank')">👤 صفحة المشترك</button>
+  </div>
+  <div class="sec-head"><h2>👥 آخر الطلبات</h2><button class="btn outline btn-sm" onclick="showPage('orders',document.querySelector('[onclick*=orders]'))">عرض الكل</button></div>
+  <div class="table-wrap"><div class="table-scroll"><table>
+    <thead><tr><th>رقم</th><th>العميل</th><th>الجوال</th><th>الباقة</th><th>الحالة</th><th>التاريخ</th></tr></thead>
+    <tbody id="dashOrdersTable"><tr class="empty-row"><td colspan="6">لا توجد طلبات</td></tr></tbody>
+  </table></div></div>
+</div>
+
+<!-- ORDERS -->
+<div class="page" id="page-orders">
+  <div class="sec-head">
+    <h2>📦 الطلبات</h2>
+    <div style="display:flex;gap:8px">
+      <select class="search-input" id="orderFilter" onchange="renderOrders()" style="width:160px">
+        <option value="all">جميع الطلبات</option>
+        <option value="pending">بانتظار التفعيل</option>
+        <option value="active">مفعّل</option>
+      </select>
+    </div>
+  </div>
+  <div id="ordersContainer"><div style="text-align:center;padding:60px;color:var(--muted)">📦<br><br>لا توجد طلبات</div></div>
+</div>
+
+<!-- GAMES -->
+<div class="page" id="page-games">
+  <div class="sec-head">
+    <h2>🎮 إدارة الألعاب</h2>
+    <button class="btn" onclick="showPage('add-game',document.querySelector('[onclick*=add-game]'))">+ إضافة لعبة</button>
+  </div>
+  <div class="table-wrap">
+    <div class="table-toolbar">
+      <input class="search-input" type="text" id="gamesSearch" placeholder="بحث..." oninput="renderGamesTable()">
+      <span style="font-size:13px;color:var(--muted)" id="gamesCount"></span>
+    </div>
+    <div class="table-scroll"><table>
+      <thead><tr><th>اللعبة</th><th>الفئة</th><th>الحالة</th><th>الإجراءات</th></tr></thead>
+      <tbody id="gamesTableBody"></tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ADD GAME -->
+<div class="page" id="page-add-game">
+  <div class="sec-head"><h2>➕ إضافة لعبة جديدة</h2></div>
+  <div style="max-width:600px">
+    <div class="table-wrap" style="padding:24px">
+      <div class="form-group"><label class="form-label">اسم اللعبة *</label><input class="form-control" id="addName" type="text" placeholder="Grand Theft Auto VI"></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">الفئة *</label>
+          <select class="form-control" id="addCat">
+            <option value="">اختر</option>
+            <option>أكشن</option><option>RPG</option><option>مطلق نار</option><option>سباق</option>
+            <option>رياضة</option><option>ألغاز</option><option>رعب</option><option>استراتيجية</option>
+            <option>مغامرة</option><option>أخرى</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">الحالة</label>
+          <select class="form-control" id="addStatus"><option value="true">متاح</option><option value="false">مخفي</option></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">🖼 صورة اللعبة</label>
+        <div class="img-upload-box" id="addImgBox" onclick="document.getElementById('addImgFile').click()">
+          <input type="file" id="addImgFile" accept="image/*" style="display:none" onchange="previewImg(this,'addImgBox','addImgData','addImgPreview')">
+          <div id="addImgPreview"></div>
+          <div style="text-align:center;z-index:1;position:relative"><div style="font-size:32px;margin-bottom:8px">📷</div><div style="font-size:13px;color:var(--muted)">رفع صورة من جهازك</div></div>
+          <div class="img-overlay">🔄 تغيير الصورة</div>
+        </div>
+        <input class="form-control" id="addImage" type="url" placeholder="أو رابط URL: https://..." style="margin-top:8px" oninput="previewUrl(this.value,'addImgPreview','addImgBox')">
+        <input type="hidden" id="addImgData">
+      </div>
+      <div class="form-group"><label class="form-label">الوصف</label><textarea class="form-control" id="addDesc" rows="3" placeholder="وصف مختصر..."></textarea></div>
+      <div class="form-group"><label class="form-label">🔗 رابط اللعبة</label><input class="form-control" id="addGameUrl" type="url" placeholder="https://game.com"></div>
+      <div class="form-group"><label class="form-label">💰 سعر اللعبة (IQD) — اتركه 0 إذا مشمول بالباقات فقط</label><input class="form-control" id="addGamePrice" type="number" min="0" placeholder="5000" value="0"></div>
+      <div class="form-group"><label class="form-label">الإيموجي</label><div class="emoji-grid" id="emojiGrid"></div><input type="hidden" id="addEmoji" value="🎮"></div>
+      <div style="display:flex;gap:10px;margin-top:8px">
+        <button class="btn green" onclick="submitAddGame()">💾 حفظ اللعبة</button>
+        <button class="btn outline" onclick="resetAddForm()">إعادة تعيين</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ACCESS -->
+<div class="page" id="page-access">
+  <div class="sec-head">
+    <h2>🔑 المشتركون</h2>
+    <button class="btn" onclick="openAccessModal()">+ تفعيل مشترك جديد</button>
+  </div>
+  <div id="expiringAlert" style="display:none;background:rgba(255,211,42,.08);border:1px solid rgba(255,211,42,.3);border-radius:12px;padding:16px;margin-bottom:16px">
+    <div style="font-size:14px;font-weight:700;color:#ffd32a;margin-bottom:10px">⚠️ ينتهون خلال 24 ساعة</div>
+    <div id="expiringList"></div>
+  </div>
+  <div id="accessContainer"><div style="text-align:center;padding:60px;color:var(--muted)">🔑<br><br>لا يوجد مشتركون</div></div>
+</div>
+
+<!-- PLANS -->
+<div class="page" id="page-plans">
+  <div class="sec-head"><h2>💎 الباقات والأسعار</h2><button class="btn" onclick="addNewPlan()">+ إضافة باقة</button></div>
+  <div class="plans-grid-admin" id="plansContainer"></div>
+</div>
+
+<!-- SETTINGS -->
+<div class="page" id="page-settings">
+  <div class="sec-head"><h2>⚙️ الإعدادات</h2><button class="btn red outline" onclick="adminLogout()">🚪 خروج</button></div>
+  <div style="max-width:600px;display:flex;flex-direction:column;gap:16px">
+    <div class="table-wrap" style="padding:24px">
+      <div style="font-size:15px;font-weight:700;margin-bottom:16px">🏪 إعدادات المتجر</div>
+      <div class="form-group"><label class="form-label">اسم المتجر</label><input class="form-control" id="settingStoreName" type="text"></div>
+      <div class="form-group"><label class="form-label">📱 رقم واتساب (بدون 00 أو +)</label><input class="form-control" id="settingWhatsapp" type="tel" placeholder="9647XXXXXXXXX" dir="ltr"></div>
+      <div class="form-group"><label class="form-label">💚 رقم زين كاش</label><input class="form-control" id="settingZaincash" type="tel" placeholder="07XXXXXXXXX" dir="ltr"></div>
+      <div class="form-group"><label class="form-label">كلمة السر الجديدة</label><input class="form-control" id="newAdminPass" type="password" placeholder="اتركها فارغة إذا ما تريد تغييرها"></div>
+      <button class="btn green" onclick="saveSettings()">💾 حفظ الإعدادات</button>
+    </div>
+    <div class="table-wrap" style="padding:24px">
+      <div style="font-size:15px;font-weight:700;margin-bottom:16px">🎧 الدعم الفني</div>
+      <div class="form-group"><label class="form-label">رسالة الدعم</label><textarea class="form-control" id="settingSupportMsg" rows="3"></textarea></div>
+      <div style="display:flex;gap:10px">
+        <button class="btn" style="background:#25D366" onclick="testWhatsapp()">📲 اختبار واتساب</button>
+        <button class="btn outline" onclick="saveSettings()">💾 حفظ</button>
+      </div>
+    </div>
+    <div class="table-wrap" style="padding:24px;border-color:rgba(255,71,87,.2)">
+      <div style="font-size:15px;font-weight:700;margin-bottom:16px;color:var(--red)">⚠️ منطقة الخطر</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn red sm" onclick="confirmClear('orders')">🗑 حذف الطلبات</button>
+        <button class="btn red sm" onclick="confirmClear('games')">🗑 حذف الألعاب</button>
+        <button class="btn red sm" onclick="confirmClear('all')">🗑 إعادة ضبط الكل</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- EDIT GAME MODAL -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal">
+    <div class="modal-header"><h2>✏️ تعديل اللعبة</h2><button class="close-x" onclick="closeModal('editModal')">✕</button></div>
+    <div class="modal-body">
+      <input type="hidden" id="editId">
+      <div class="form-group"><label class="form-label">اسم اللعبة *</label><input class="form-control" id="editName"></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">الفئة</label>
+          <select class="form-control" id="editCat">
+            <option value="">اختر</option>
+            <option>أكشن</option><option>RPG</option><option>مطلق نار</option><option>سباق</option>
+            <option>رياضة</option><option>ألغاز</option><option>رعب</option><option>استراتيجية</option>
+            <option>مغامرة</option><option>أخرى</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">الحالة</label>
+          <select class="form-control" id="editStatus"><option value="true">متاح</option><option value="false">مخفي</option></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">🖼 صورة اللعبة</label>
+        <div class="img-upload-box" id="editImgBox" onclick="document.getElementById('editImgFile').click()">
+          <input type="file" id="editImgFile" accept="image/*" style="display:none" onchange="previewImg(this,'editImgBox','editImgData','editImgPreview')">
+          <div id="editImgPreview"></div>
+          <div style="text-align:center;z-index:1;position:relative"><div style="font-size:28px">📷</div><div style="font-size:12px;color:var(--muted)">رفع صورة</div></div>
+          <div class="img-overlay">🔄 تغيير</div>
+        </div>
+        <input class="form-control" id="editImage" type="url" placeholder="أو رابط URL" style="margin-top:8px" oninput="previewUrl(this.value,'editImgPreview','editImgBox')">
+        <input type="hidden" id="editImgData">
+      </div>
+      <div class="form-group"><label class="form-label">الوصف</label><textarea class="form-control" id="editDesc" rows="3"></textarea></div>
+      <div class="form-group"><label class="form-label">🔗 رابط اللعبة</label><input class="form-control" id="editGameUrl" type="url"></div>
+      <div class="form-group"><label class="form-label">💰 سعر اللعبة (IQD)</label><input class="form-control" id="editGamePrice" type="number" min="0" placeholder="0"></div>
+      <div class="form-group"><label class="form-label">الإيموجي</label><div class="emoji-grid" id="editEmojiGrid"></div><input type="hidden" id="editEmoji"></div>
+    </div>
+    <div class="form-footer">
+      <button class="btn outline" onclick="closeModal('editModal')">إلغاء</button>
+      <button class="btn green" onclick="saveEdit()">💾 حفظ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ACCESS MODAL -->
+<div class="modal-overlay" id="accessModal">
+  <div class="modal">
+    <div class="modal-header"><h2>🔑 تفعيل وصول جديد</h2><button class="close-x" onclick="closeModal('accessModal')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">اسم المشترك *</label><input class="form-control" id="accName" placeholder="محمد علي"></div>
+      <div class="form-group"><label class="form-label">رقم الجوال *</label><input class="form-control" id="accPhone" type="tel" placeholder="07XXXXXXXXX"></div>
+      <div class="form-group"><label class="form-label">مدة الوصول *</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <input class="form-control" id="accDuration" type="number" min="1" placeholder="30">
+          <select class="form-control" id="accUnit"><option value="days">أيام</option><option value="hours">ساعات</option><option value="months">أشهر</option></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">الألعاب المسموح بها</label>
+        <div style="display:flex;gap:8px;margin-bottom:8px">
+          <button class="btn outline sm" onclick="document.querySelectorAll('.game-check-item').forEach(function(e){e.classList.add('checked')})">تحديد الكل</button>
+          <button class="btn outline sm" onclick="document.querySelectorAll('.game-check-item').forEach(function(e){e.classList.remove('checked')})">إلغاء الكل</button>
+        </div>
+        <div id="accGamesGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:220px;overflow-y:auto;padding:4px"></div>
+      </div>
+      <div class="form-group"><label class="form-label">ملاحظة</label><input class="form-control" id="accNote" placeholder="مثال: باقة برو شهر"></div>
+      <button class="btn green" style="width:100%;padding:12px;margin-top:8px" onclick="submitAccess()">✅ تفعيل الوصول</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="confirm-modal">
+    <div style="font-size:48px;margin-bottom:12px" id="confirmIcon">⚠️</div>
+    <h2 id="confirmTitle" style="font-size:20px;font-weight:700;margin-bottom:8px">تأكيد</h2>
+    <p id="confirmMsg" style="color:var(--muted);font-size:14px;margin-bottom:24px">هل أنت متأكد؟</p>
+    <div style="display:flex;gap:10px;justify-content:center">
+      <button class="btn outline" onclick="closeModal('confirmModal')">إلغاء</button>
+      <button class="btn red" id="confirmOkBtn">تأكيد</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ===== CONSTANTS =====
+var ADMIN_PASS_KEY = 'casper_admin_pass';
+var DEFAULT_PASS = '1234';
+var KEYS = {games:'vapor_games', subs:'vapor_subs', access:'vapor_access'};
+var EMOJIS = ['🎮','⚔️','🔫','🏎️','⚽','🧩','👻','🏰','🌌','🐉','🚀','💀','🏆','🎯','🌊','🔥','⚡','💎','🦁','🤖'];
+var DEFAULT_PLANS = [
+  {id:'basic',name:'أساسي',price:5000,period:'شهر',icon:'🥉',description:'للمبتدئين',color:'#6b8cba',image:'',features:['وصول أساسي','دعم واتساب']},
+  {id:'pro',name:'برو',price:10000,period:'شهر',icon:'🥈',description:'الأكثر شعبية',color:'#1b8ef8',image:'',popular:true,features:['وصول كامل','أولوية دعم','جميع الألعاب']},
+  {id:'premium',name:'بريميم',price:18000,period:'شهر',icon:'🥇',description:'للمحترفين',color:'#ffd32a',image:'',features:['كل مميزات برو','ألعاب حصرية','دعم 24/7']},
+];
+
+var games=[], subs=[], accessList=[], confirmAction=null;
+
+// ===== AUTH =====
+function getAdminPass(){return localStorage.getItem(ADMIN_PASS_KEY)||DEFAULT_PASS;}
+function checkAdminPass(){
+  var val=document.getElementById('adminPass').value;
+  var err=document.getElementById('loginErr');
+  if(val===getAdminPass()){
+    sessionStorage.setItem('casper_admin','1');
+    document.getElementById('adminLogin').style.display='none';
+    err.textContent='';
+    init();
+  } else {
+    err.textContent='❌ كلمة السر غير صحيحة';
+    var inp=document.getElementById('adminPass');
+    inp.classList.add('error'); inp.value='';
+    setTimeout(function(){inp.classList.remove('error');},400);
+  }
+}
+function checkAdminLogin(){
+  if(sessionStorage.getItem('casper_admin')==='1'){
+    document.getElementById('adminLogin').style.display='none';
+    init();
+  }
+}
+function adminLogout(){sessionStorage.removeItem('casper_admin');location.reload();}
+
+// ===== INIT =====
+function init(){
+  renderEmojiGrid('emojiGrid','addEmoji');
+  renderEmojiGrid('editEmojiGrid','editEmoji');
+  loadSettings();
+  // Realtime listeners
+  fbListen('games',function(data){games=toArr(data);lsSet(KEYS.games,games);refreshPage();});
+  fbListen('subs',function(data){subs=toArr(data);lsSet(KEYS.subs,subs);updateBadges();refreshPage();});
+  fbListen('access',function(data){accessList=toArr(data);lsSet(KEYS.access,accessList);updateBadges();refreshPage();});
+  fbListen('plans',function(data){if(data&&data.length){localStorage.setItem('casper_plans',JSON.stringify(data));renderPlansPage();}});
+  fbListen('settings',function(data){if(data&&typeof data==='object')Object.keys(data).forEach(function(k){localStorage.setItem('casper_'+k,data[k]);});});
+  setInterval(function(){checkAutoRenewals();},60000);
+  refreshPage();
+}
+
+// ===== NAVIGATION =====
+var currentPage='dashboard';
+function showPage(id,el){
+  currentPage=id;
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.menu-item').forEach(function(m){m.classList.remove('active');});
+  document.getElementById('page-'+id).classList.add('active');
+  if(el)el.classList.add('active');
+  var titles={dashboard:'لوحة الإحصاءات',orders:'الطلبات',games:'إدارة الألعاب','add-game':'إضافة لعبة',access:'المشتركون',plans:'الباقات',settings:'الإعدادات'};
+  document.getElementById('topbarTitle').textContent=titles[id]||'';
+  closeSidebar();
+  renderCurrentPage(id);
+}
+function refreshPage(){renderCurrentPage(currentPage);}
+function renderCurrentPage(id){
+  if(id==='dashboard')renderDashboard();
+  else if(id==='orders')renderOrders();
+  else if(id==='games')renderGamesTable();
+  else if(id==='access')renderAccessPage();
+  else if(id==='plans')renderPlansPage();
+}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebarOverlay').classList.toggle('open');}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('open');}
+
+// ===== BADGES =====
+function updateBadges(){
+  var unread=subs.filter(function(s){return !s.read;}).length;
+  var ob=document.getElementById('ordersBadge');
+  if(ob){ob.textContent=unread;ob.style.display=unread>0?'inline':'none';}
+}
+
+// ===== DASHBOARD =====
+function renderDashboard(){
+  var total=subs.reduce(function(t,s){return t+Number(s.amount||0);},0);
+  document.getElementById('stat-revenue').textContent=total.toLocaleString();
+  document.getElementById('stat-orders').textContent=subs.length;
+  document.getElementById('stat-games').textContent=games.filter(function(g){return g.active!==false;}).length;
+  var now=new Date();
+  document.getElementById('stat-active').textContent=accessList.filter(function(a){return a.status==='active'&&new Date(a.expiresAt)>now;}).length;
+  document.getElementById('stat-pending').textContent=subs.filter(function(s){return !s.read;}).length;
+  var tbody=document.getElementById('dashOrdersTable');
+  var last=subs.slice(0,5);
+  if(!last.length){tbody.innerHTML='<tr class="empty-row"><td colspan="6">لا توجد طلبات</td></tr>';return;}
+  tbody.innerHTML=last.map(function(s){
+    var acc=accessList.find(function(a){var ap=a.phone.replace(/[^0-9]/g,''),sp=(s.phone||'').replace(/[^0-9]/g,'');return ap===sp||ap.endsWith(sp)||sp.endsWith(ap);});
+    var isActive=acc&&acc.status==='active'&&new Date(acc.expiresAt)>new Date();
+    return '<tr style="cursor:pointer" onclick="showPage(\'orders\',document.querySelector(\'[onclick*=orders]\'))">'+
+      '<td><b>#'+s.id+'</b>'+(s.read?'':'<span class="new-badge">جديد</span>')+'</td>'+
+      '<td>'+s.customer+'</td>'+
+      '<td style="direction:ltr;text-align:right">'+s.phone+'</td>'+
+      '<td>'+planLabel(s.plan)+'</td>'+
+      '<td><span class="status-badge '+(isActive?'completed':'pending')+'">'+(isActive?'✅ مفعّل':'⏳ بانتظار')+'</span></td>'+
+      '<td style="color:var(--muted)">'+formatDate(s.date)+'</td></tr>';
+  }).join('');
+}
+
+// ===== ORDERS =====
+function renderOrders(){
+  var filter=document.getElementById('orderFilter')?document.getElementById('orderFilter').value:'all';
+  var container=document.getElementById('ordersContainer');
+  var now=new Date();
+  var filtered=subs.filter(function(s){
+    if(filter==='all')return true;
+    var acc=accessList.find(function(a){var ap=a.phone.replace(/[^0-9]/g,''),sp=(s.phone||'').replace(/[^0-9]/g,'');return ap===sp||ap.endsWith(sp)||sp.endsWith(ap);});
+    var isActive=acc&&acc.status==='active'&&new Date(acc.expiresAt)>now;
+    if(filter==='active')return isActive;
+    if(filter==='pending')return !isActive;
+    return true;
+  });
+  if(!filtered.length){container.innerHTML='<div style="text-align:center;padding:60px;color:var(--muted)">لا توجد طلبات</div>';return;}
+  container.innerHTML=filtered.map(function(s){
+    var acc=accessList.find(function(a){var ap=a.phone.replace(/[^0-9]/g,''),sp=(s.phone||'').replace(/[^0-9]/g,'');return ap===sp||ap.endsWith(sp)||sp.endsWith(ap);});
+    var isActive=acc&&acc.status==='active'&&new Date(acc.expiresAt)>now;
+    var expInfo=isActive?'<div style="font-size:12px;color:var(--green);margin:4px 0">✅ مفعّل — ينتهي: '+new Date(acc.expiresAt).toLocaleDateString('ar-IQ')+'</div>':'';
+    var payInfo=s.payMethod==='zaincash'?'<span style="color:var(--green);font-size:12px"> 💚 زين كاش'+(s.zaincashTxn?' — '+s.zaincashTxn:'')+'</span>':'<span style="font-size:12px"> 📲 واتساب</span>';
+    return '<div class="order-card '+(s.read?'':'unread')+'">'+
+      '<div class="order-card-head"><div><span class="order-id">#'+s.id+'</span>'+(s.read?'':'<span class="new-badge">جديد!</span>')+
+      typeTag+'<span style="background:rgba(27,142,248,.15);color:var(--blue);font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;margin-right:6px">'+planLabel(s.plan)+'</span></div>'+
+      '<div style="display:flex;align-items:center;gap:8px"><span class="status-badge '+(isActive?'completed':'pending')+'">'+(isActive?'✅ مفعّل':'⏳ بانتظار')+'</span>'+
+      '<span class="order-date">'+formatDate(s.date)+'</span></div></div>'+
+      '<div class="order-customer">👤 '+s.customer+' | 📱 '+s.phone+payInfo+'</div>'+
+      expInfo+
+      '<div class="order-footer"><span class="order-total-badge">'+(s.amount?Number(s.amount).toLocaleString():0)+' IQD</span>'+
+      '<div class="order-actions">'+
+        (!isActive?'<button class="btn sm green" onclick="activateFromSub(\''+s.id+'\')">⚡ تفعيل</button>':
+                   '<button class="btn sm outline" onclick="activateFromSub(\''+s.id+'\')">✏️ تعديل</button>')+
+        '<button class="btn sm outline" onclick="deleteSub(\''+s.id+'\')">🗑</button>'+
+      '</div></div></div>';
+  }).join('');
+}
+
+// ===== ACTIVATE FROM ORDER =====
+function activateFromSub(subId){
+  var s=subs.find(function(x){return x.id===subId;});
+  if(!s)return;
+  s.read=true; saveSubs(); updateBadges();
+  var existAcc=accessList.find(function(a){var ap=a.phone.replace(/[^0-9]/g,''),sp=(s.phone||'').replace(/[^0-9]/g,'');return ap===sp||ap.endsWith(sp)||sp.endsWith(ap);});
+  var selGames=existAcc?existAcc.games:[];
+  var activeGames=games.filter(function(g){return g.active!==false;});
+  document.getElementById('quickActivateModal')&&document.getElementById('quickActivateModal').remove();
+  var modal=document.createElement('div');
+  modal.className='modal-overlay open'; modal.id='quickActivateModal';
+  var gHtml=activeGames.map(function(g){
+    return '<div class="game-check-item'+(selGames.includes(g.id)?' checked':'')+'" id="qa-'+g.id+'" onclick="this.classList.toggle(\'checked\')">'+
+      '<span>'+(g.emoji||'🎮')+'</span><span>'+g.name+'</span></div>';
+  }).join('');
+  modal.innerHTML='<div class="modal" style="max-width:520px">'+
+    '<div class="modal-header"><h2>'+(existAcc?'✏️ تعديل':'⚡ تفعيل')+' — '+s.customer+'</h2>'+
+    '<button class="close-x" onclick="document.getElementById(\'quickActivateModal\').remove()">✕</button></div>'+
+    '<div class="modal-body">'+
+    '<div style="background:rgba(27,142,248,.08);border:1px solid rgba(27,142,248,.2);border-radius:10px;padding:12px;margin-bottom:16px;font-size:13px">'+
+    '👤 <b>'+s.customer+'</b> | 📱 '+s.phone+' | '+planLabel(s.plan)+
+    (existAcc?'<br><span style="color:var(--green)">✅ مفعّل — ينتهي: '+new Date(existAcc.expiresAt).toLocaleDateString('ar-IQ')+'</span>':'')+'</div>'+
+    '<div class="form-group"><label class="form-label">مدة التفعيل</label>'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+
+    '<input class="form-control" id="qa-dur" type="number" min="1" placeholder="30" value="30">'+
+    '<select class="form-control" id="qa-unit"><option value="days">أيام</option><option value="hours">ساعات</option><option value="months">أشهر</option></select></div></div>'+
+    '<div class="form-group"><label class="form-label">الألعاب</label>'+
+    '<div style="display:flex;gap:8px;margin-bottom:8px">'+
+    '<button class="btn outline sm" onclick="document.querySelectorAll(\'[id^=qa-]\').forEach(function(e){if(e.tagName===\'DIV\')e.classList.add(\'checked\')})">الكل</button>'+
+    '<button class="btn outline sm" onclick="document.querySelectorAll(\'[id^=qa-]\').forEach(function(e){if(e.tagName===\'DIV\')e.classList.remove(\'checked\')})">إلغاء</button></div>'+
+    '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;max-height:200px;overflow-y:auto">'+gHtml+'</div></div>'+
+    '<div class="form-group"><label class="form-label">ملاحظة</label><input class="form-control" id="qa-note" value="'+(existAcc?existAcc.note||'':'')+'"></div>'+
+    '<button class="btn green" style="width:100%;padding:12px" onclick="confirmQuickActivate(\''+subId+'\',\''+(existAcc?existAcc.id:'')+'\')">✅ '+(existAcc?'حفظ التعديلات':'تفعيل الآن')+'</button>'+
+    '</div></div>';
+  document.body.appendChild(modal);
+  modal.addEventListener('click',function(e){if(e.target===modal)modal.remove();});
+}
+
+function confirmQuickActivate(subId,existAccId){
+  var s=subs.find(function(x){return x.id===subId;});
+  if(!s)return;
+  var dur=parseInt(document.getElementById('qa-dur').value);
+  var unit=document.getElementById('qa-unit').value;
+  var note=document.getElementById('qa-note').value.trim();
+  if(!dur||dur<1){showToast('أدخل مدة صحيحة','error');return;}
+  var selG=[].slice.call(document.querySelectorAll('[id^="qa-"].checked')).filter(function(el){return el.tagName==='DIV';}).map(function(el){return el.id.replace('qa-','');});
+  // إذا طلب لعبة مفردة وما اختار، خذ اللعبة من الطلب تلقائياً
+  if(!selG.length&&s.isGame&&s.gameId){selG=[s.gameId];}
+  if(!selG.length){showToast('اختر لعبة واحدة على الأقل','error');return;}
+  var msMap={hours:3600000,days:86400000,months:2592000000};
+  var expiresAt=new Date(Date.now()+dur*msMap[unit]).toISOString();
+  var durLabel=dur+' '+(unit==='days'?'أيام':unit==='hours'?'ساعات':'أشهر');
+  if(existAccId){
+    var i=accessList.findIndex(function(a){return a.id===existAccId;});
+    if(i>=0)accessList[i]=Object.assign({},accessList[i],{games:selG,expiresAt:expiresAt,status:'active',note:note,duration:durLabel});
+  } else {
+    accessList.unshift({id:'AC'+Date.now().toString().slice(-7),name:s.customer,phone:s.phone,games:selG,note:note,duration:durLabel,createdAt:new Date().toISOString(),expiresAt:expiresAt,status:'active'});
+  }
+  // تحديث في Firebase — subscriptions للتحقق من الـ index
+  var ph=s.phone.replace(/[^0-9]/g,'');
+  (function(){var _r=fbRef('casper/subscriptions/'+ph);if(_r)_r.set({status:'active',name:s.customer,expiresAt:expiresAt,games:selG});})();
+  saveAccess(); saveSubs(); renderOrders(); updateBadges();
+  document.getElementById('quickActivateModal')&&document.getElementById('quickActivateModal').remove();
+  showToast('✅ تم تفعيل '+s.customer,'success');
+}
+
+function deleteSub(id){
+  showConfirm('حذف الطلب','حذف طلب #'+id+'؟','🗑️',function(){
+    subs=subs.filter(function(s){return s.id!==id;});
+    saveSubs(); renderOrders(); updateBadges(); showToast('تم الحذف','success');
+  });
+}
+
+// ===== GAMES TABLE =====
+function renderGamesTable(){
+  var q=(document.getElementById('gamesSearch')&&document.getElementById('gamesSearch').value||'').toLowerCase();
+  var f=games.filter(function(g){return !q||g.name.toLowerCase().includes(q)||(g.category||'').toLowerCase().includes(q);});
+  var el=document.getElementById('gamesCount');
+  if(el)el.textContent=f.length+' لعبة';
+  var tbody=document.getElementById('gamesTableBody');
+  if(!f.length){tbody.innerHTML='<tr class="empty-row"><td colspan="4">لا توجد ألعاب</td></tr>';return;}
+  tbody.innerHTML=f.map(function(g){
+    var imgHtml=g.image?'<img src="'+g.image+'" style="width:36px;height:36px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-left:8px" onerror="this.style.display=\'none\'">':'<span style="font-size:22px;margin-left:8px">'+(g.emoji||'🎮')+'</span>';
+    return '<tr><td>'+imgHtml+'<b>'+g.name+'</b></td><td>'+(g.category||'-')+'</td>'+
+      '<td><span class="status-badge '+(g.active!==false?'completed':'cancelled')+'">'+(g.active!==false?'متاح':'مخفي')+'</span></td>'+
+      '<td><div class="td-actions">'+
+        '<button class="btn sm" onclick="openEditModal(\''+g.id+'\')">✏️ تعديل</button>'+
+        '<button class="btn sm outline" onclick="toggleGameActive(\''+g.id+'\')">'+(g.active!==false?'إخفاء':'إظهار')+'</button>'+
+        '<button class="btn sm red" onclick="confirmDeleteGame(\''+g.id+'\')">🗑</button>'+
+      '</div></td></tr>';
+  }).join('');
+}
+function toggleGameActive(id){var g=games.find(function(g){return g.id===id;});if(!g)return;g.active=g.active===false?true:false;saveGames();renderGamesTable();showToast(g.active?'ظاهر':'مخفي','success');}
+function confirmDeleteGame(id){var g=games.find(function(g){return g.id===id;});if(!g)return;showConfirm('حذف اللعبة','حذف "'+g.name+'"؟','🗑️',function(){games=games.filter(function(g){return g.id!==id;});saveGames();renderGamesTable();renderDashboard();showToast('تم الحذف','success');});}
+
+// ===== ADD GAME =====
+function submitAddGame(){
+  var name=document.getElementById('addName').value.trim();
+  var cat=document.getElementById('addCat').value;
+  if(!name){showToast('أدخل اسم اللعبة','error');return;}
+  if(!cat){showToast('اختر الفئة','error');return;}
+  var imgData=document.getElementById('addImgData').value.trim();
+  var imgUrl=document.getElementById('addImage').value.trim();
+  games.push({id:'g'+Date.now(),name:name,category:cat,image:imgData||imgUrl,emoji:document.getElementById('addEmoji').value||'🎮',description:document.getElementById('addDesc').value.trim(),gameUrl:document.getElementById('addGameUrl').value.trim(),price:parseInt(document.getElementById('addGamePrice').value)||0,active:document.getElementById('addStatus').value==='true',addedAt:new Date().toISOString()});
+  saveGames(); resetAddForm();
+  showToast('✅ تمت إضافة: '+name,'success');
+  setTimeout(function(){showPage('games',document.querySelector('[onclick*=games]'));},400);
+}
+function resetAddForm(){
+  ['addName','addDesc','addGameUrl','addImage','addImgData'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('addCat').value='';document.getElementById('addStatus').value='true';document.getElementById('addEmoji').value='🎮';
+  document.getElementById('addImgPreview').innerHTML='';
+  document.querySelectorAll('#emojiGrid .emoji-opt').forEach(function(e,i){e.classList.toggle('selected',i===0);});
+}
+
+// ===== EDIT GAME =====
+function openEditModal(id){
+  var g=games.find(function(g){return g.id===id;});if(!g)return;
+  document.getElementById('editId').value=id;
+  document.getElementById('editName').value=g.name||'';
+  document.getElementById('editCat').value=g.category||'';
+  document.getElementById('editDesc').value=g.description||'';
+  document.getElementById('editGameUrl').value=g.gameUrl||'';
+  document.getElementById('editGamePrice').value=g.price||0;
+  document.getElementById('editEmoji').value=g.emoji||'🎮';
+  document.getElementById('editStatus').value=String(g.active!==false);
+  document.getElementById('editImgData').value=g.image&&g.image.startsWith('data:')?g.image:'';
+  document.getElementById('editImage').value=g.image&&!g.image.startsWith('data:')?g.image:'';
+  var prev=document.getElementById('editImgPreview');
+  prev.innerHTML=g.image?'<img class="preview-img" src="'+g.image+'" onerror="this.remove()">':'';
+  document.querySelectorAll('#editEmojiGrid .emoji-opt').forEach(function(e){e.classList.toggle('selected',e.dataset.emoji===(g.emoji||'🎮'));});
+  document.getElementById('editModal').classList.add('open');
+}
+function saveEdit(){
+  var id=document.getElementById('editId').value;
+  var i=games.findIndex(function(g){return g.id===id;});if(i<0)return;
+  var name=document.getElementById('editName').value.trim();
+  if(!name){showToast('أدخل الاسم','error');return;}
+  var imgData=document.getElementById('editImgData').value.trim();
+  var imgUrl=document.getElementById('editImage').value.trim();
+  games[i]=Object.assign({},games[i],{name:name,category:document.getElementById('editCat').value,description:document.getElementById('editDesc').value.trim(),image:imgData||imgUrl||games[i].image,emoji:document.getElementById('editEmoji').value||'🎮',active:document.getElementById('editStatus').value==='true',gameUrl:document.getElementById('editGameUrl').value.trim(),price:parseInt(document.getElementById('editGamePrice').value)||0});
+  saveGames(); closeModal('editModal'); renderGamesTable();
+  showToast('✅ تم التعديل','success');
+}
+
+// ===== IMAGE HELPERS =====
+function previewImg(input,boxId,hiddenId,previewId){
+  var file=input.files[0];if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    var data=e.target.result;
+    document.getElementById(hiddenId).value=data;
+    document.getElementById(previewId).innerHTML='<img class="preview-img" src="'+data+'">';
+    showToast('✅ تم رفع الصورة','success');
+  };
+  reader.readAsDataURL(file);
+}
+function previewUrl(url,previewId,boxId){
+  if(!url)return;
+  document.getElementById(previewId).innerHTML='<img class="preview-img" src="'+url+'" onerror="this.remove()">';
+}
+
+// ===== EMOJI GRID =====
+function renderEmojiGrid(cId,hId){
+  document.getElementById(cId).innerHTML=EMOJIS.map(function(e,i){
+    return '<div class="emoji-opt'+(i===0?' selected':'')+'" data-emoji="'+e+'" onclick="selEmoji(\''+cId+'\',\''+hId+'\',\''+e+'\')">'+e+'</div>';
+  }).join('');
+}
+function selEmoji(cId,hId,em){
+  document.querySelectorAll('#'+cId+' .emoji-opt').forEach(function(e){e.classList.remove('selected');});
+  var sel=document.querySelector('#'+cId+' [data-emoji="'+em+'"]');if(sel)sel.classList.add('selected');
+  document.getElementById(hId).value=em;
+}
+
+// ===== ACCESS PAGE =====
+function renderAccessPage(){
+  accessList.forEach(function(a){if(a.status==='active'&&new Date(a.expiresAt)<new Date()){a.status='expired';}});
+  saveAccess();
+  var c=document.getElementById('accessContainer');if(!c)return;
+  if(!accessList.length){c.innerHTML='<div style="text-align:center;padding:60px;color:var(--muted)">🔑<br><br>لا يوجد مشتركون</div>';return;}
+  var now=Date.now();
+  c.innerHTML=accessList.map(function(a){
+    var exp=new Date(a.expiresAt).getTime(),leftMs=exp-now,leftH=leftMs/3600000;
+    var timerStr,cardClass='active-ac',badgeClass='active-b',badgeLabel='🟢 نشط';
+    if(a.status==='expired'||leftMs<=0){timerStr='<div class="access-timer" style="color:var(--red)">⛔ منتهي</div>';cardClass='expired';badgeClass='expired-b';badgeLabel='🔴 منتهي';}
+    else if(leftH<=24){var h=Math.floor(leftH),m=Math.floor((leftH-h)*60);timerStr='<div class="access-timer" style="color:var(--yellow)">⚠️ '+h+'س '+m+'د متبقية</div>';cardClass='expiring';badgeClass='expiring-b';badgeLabel='🟡 ينتهي قريباً';}
+    else{var d=Math.floor(leftH/24),hh=Math.floor(leftH%24);timerStr='<div class="access-timer">⏱ '+d+' يوم'+(hh?' و'+hh+'س':'')+' متبقية</div>';}
+    var tags=(a.games||[]).map(function(gid){var g=games.find(function(x){return x.id===gid;});return g?'<span class="access-game-tag">'+(g.emoji||'🎮')+' '+g.name+'</span>':'';}).join('');
+    return '<div class="access-card '+cardClass+'">'+
+      '<div class="access-head"><div class="access-user"><div class="access-avatar">👤</div>'+
+      '<div><div class="access-name">'+a.name+'</div><div class="access-phone">📱 '+a.phone+'</div></div></div>'+
+      '<span class="access-badge '+badgeClass+'">'+badgeLabel+'</span></div>'+
+      timerStr+'<div style="font-size:12px;color:var(--muted);margin-bottom:6px">الألعاب ('+(a.games||[]).length+')</div>'+
+      '<div class="access-games">'+(tags||'<span style="color:var(--muted);font-size:12px">لا ألعاب</span>')+'</div>'+
+      '<div class="access-footer"><span style="font-size:12px;color:var(--muted)">'+(a.note||'')+'</span>'+
+      '<div style="display:flex;gap:6px">'+
+        (a.status==='active'?'<button class="btn sm outline" onclick="renewAccess(\''+a.id+'\')">🔄 تجديد</button>':'')+
+        (a.status==='active'?'<button class="btn sm red" onclick="revokeAccess(\''+a.id+'\')">⛔ إلغاء</button>':'')+
+        '<button class="btn sm outline" onclick="deleteAccess(\''+a.id+'\')">🗑</button>'+
+      '</div></div></div>';
+  }).join('');
+  clearInterval(window._timer);
+  window._timer=setInterval(renderAccessPage,30000);
+  renderExpiringAlert();
+}
+function openAccessModal(){
+  document.getElementById('accName').value='';document.getElementById('accPhone').value='';
+  document.getElementById('accDuration').value='';document.getElementById('accNote').value='';
+  document.getElementById('accUnit').value='days';
+  var ag=games.filter(function(g){return g.active!==false;});
+  document.getElementById('accGamesGrid').innerHTML=ag.length?ag.map(function(g){
+    return '<div class="game-check-item" id="gcheck-'+g.id+'" onclick="this.classList.toggle(\'checked\')"><span>'+(g.emoji||'🎮')+'</span><span>'+g.name+'</span></div>';
+  }).join(''):'<div style="color:var(--muted);font-size:13px;padding:10px">أضف ألعاباً أولاً</div>';
+  document.getElementById('accessModal').classList.add('open');
+}
+function submitAccess(){
+  var name=document.getElementById('accName').value.trim();
+  var phone=document.getElementById('accPhone').value.trim();
+  var dur=parseInt(document.getElementById('accDuration').value);
+  var unit=document.getElementById('accUnit').value;
+  var note=document.getElementById('accNote').value.trim();
+  if(!name||!phone){showToast('أدخل الاسم والجوال','error');return;}
+  if(!dur||dur<1){showToast('أدخل مدة صحيحة','error');return;}
+  var selG=[].slice.call(document.querySelectorAll('.game-check-item.checked')).map(function(el){return el.id.replace('gcheck-','');});
+  if(!selG.length){showToast('اختر لعبة واحدة','error');return;}
+  var msMap={hours:3600000,days:86400000,months:2592000000};
+  var durLabel=dur+' '+(unit==='days'?'أيام':unit==='hours'?'ساعات':'أشهر');
+  var expiresAt=new Date(Date.now()+dur*msMap[unit]).toISOString();
+  var entry={id:'AC'+Date.now().toString().slice(-7),name:name,phone:phone,games:selG,note:note,duration:durLabel,createdAt:new Date().toISOString(),expiresAt:expiresAt,status:'active'};
+  accessList.unshift(entry);
+  var ph=phone.replace(/[^0-9]/g,'');
+  (function(){var _r=fbRef('casper/subscriptions/'+ph);if(_r)_r.set({status:'active',name:name,expiresAt:expiresAt,games:selG});})();
+  saveAccess(); closeModal('accessModal'); renderAccessPage(); updateBadges();
+  showToast('✅ تم تفعيل '+name,'success');
+}
+function renewAccess(id){
+  var a=accessList.find(function(x){return x.id===id;});if(!a)return;
+  var days=parseInt(prompt('كم يوم للتجديد؟','30'));if(!days||days<1)return;
+  var base=new Date(a.expiresAt)>new Date()?new Date(a.expiresAt):new Date();
+  a.expiresAt=new Date(base.getTime()+days*86400000).toISOString();
+  a.status='active';
+  var ph=a.phone.replace(/[^0-9]/g,'');
+  (function(){var _r=fbRef('casper/subscriptions/'+ph);if(_r)_r.set({status:'active',name:a.name,expiresAt:a.expiresAt,games:a.games});})();
+  saveAccess(); renderAccessPage(); updateBadges();
+  showToast('✅ تم تجديد '+a.name+' '+days+' يوم','success');
+}
+function revokeAccess(id){
+  showConfirm('إلغاء الوصول','إلغاء فوري؟','⛔',function(){
+    var a=accessList.find(function(x){return x.id===id;});
+    if(a){a.status='expired';a.expiresAt=new Date().toISOString();
+      var ph=a.phone.replace(/[^0-9]/g,'');
+      (function(){var _r=fbRef('casper/subscriptions/'+ph);if(_r)_r.update({status:'expired'});})();
+    }
+    saveAccess(); renderAccessPage(); updateBadges(); showToast('⛔ تم الإلغاء','success');
+  });
+}
+function deleteAccess(id){
+  showConfirm('حذف السجل','حذف نهائي؟','🗑️',function(){
+    accessList=accessList.filter(function(x){return x.id!==id;});
+    saveAccess(); renderAccessPage(); showToast('تم الحذف','success');
+  });
+}
+function renderExpiringAlert(){
+  var expiring=accessList.filter(function(a){if(a.status!=='active')return false;var h=(new Date(a.expiresAt)-Date.now())/3600000;return h>0&&h<=24;});
+  var alert=document.getElementById('expiringAlert'),list=document.getElementById('expiringList');
+  if(!alert||!list)return;
+  if(!expiring.length){alert.style.display='none';return;}
+  alert.style.display='block';
+  list.innerHTML=expiring.map(function(a){
+    return '<div style="display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,.2);border-radius:8px;padding:8px 12px;margin-bottom:6px">'+
+      '<span style="font-size:13px">👤 '+a.name+' — 📱 '+a.phone+'</span>'+
+      '<button onclick="sendExpiryNotif(\''+a.id+'\')" style="background:#25D366;border:none;border-radius:6px;color:#fff;font-family:inherit;font-size:12px;font-weight:700;padding:5px 10px;cursor:pointer">📲 تذكير</button>'+
+    '</div>';
+  }).join('');
+}
+function sendExpiryNotif(accId){
+  var a=accessList.find(function(x){return x.id===accId;});if(!a)return;
+  var left=Math.ceil((new Date(a.expiresAt)-Date.now())/86400000);
+  var ph=a.phone.replace(/[^0-9]/g,'');
+  var msg=encodeURIComponent('مرحباً '+a.name+'! 👋\nاشتراكك ينتهي خلال '+left+' يوم.\nتواصل معنا للتجديد 🎮');
+  window.open('https://wa.me/'+(ph.startsWith('0')?'964'+ph.slice(1):ph)+'?text='+msg,'_blank');
+}
+function sendAllExpiryNotifs(){
+  var ex=accessList.filter(function(a){if(a.status!=='active')return false;var h=(new Date(a.expiresAt)-Date.now())/3600000;return h>0&&h<=48;});
+  if(!ex.length){showToast('لا يوجد منتهون قريباً','success');return;}
+  ex.forEach(function(a,i){setTimeout(function(){sendExpiryNotif(a.id);},i*1500);});
+  showToast('📲 جاري إرسال '+ex.length+' إشعار','success');
+}
+function checkAutoRenewals(){
+  var changed=false;
+  accessList.forEach(function(a){if(a.status==='active'&&new Date(a.expiresAt)<new Date()){a.status='expired';changed=true;}});
+  if(changed){saveAccess();renderAccessPage();updateBadges();}
+}
+
+// ===== PLANS =====
+function getPlans(){try{var d=localStorage.getItem('casper_plans');var p=d?JSON.parse(d):null;return(p&&p.length)?p:DEFAULT_PLANS;}catch(e){return DEFAULT_PLANS;}}
+function savePlansData(p){var clean=p.filter(function(x){return x&&x.name;});localStorage.setItem('casper_plans',JSON.stringify(clean));var r=fbRef('casper/plans');if(r)r.set(clean);}
+function renderPlansPage(){
+  var plans=getPlans();
+  var c=document.getElementById('plansContainer');if(!c)return;
+  if(!plans.length){c.innerHTML='<div style="text-align:center;padding:40px;color:var(--muted)">لا توجد باقات</div>';return;}
+  c.innerHTML=plans.map(function(p,i){
+    var feat=(p.features||[]).map(function(f){return '<div style="font-size:12px;color:var(--muted);padding:2px 0">✓ '+f+'</div>';}).join('');
+    var img=p.image?'<img src="'+p.image+'" style="width:100%;height:100px;object-fit:cover;border-radius:8px;margin-bottom:10px" onerror="this.style.display=\'none\'">':
+      '<div onclick="openEditPlanModal('+i+')" style="width:100%;height:50px;border:2px dashed var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;margin-bottom:10px;cursor:pointer">📷 إضافة صورة</div>';
+    return '<div class="table-wrap" style="padding:20px;border-color:'+(p.color||'var(--border)')+'55">'+
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">'+
+        '<div style="display:flex;align-items:center;gap:8px"><span style="font-size:24px">'+(p.icon||'💎')+'</span>'+
+        '<div><div style="font-size:15px;font-weight:800;color:'+(p.color||'var(--text)')+'">'+p.name+'</div>'+
+        '<div style="font-size:11px;color:var(--muted)">'+(p.description||'')+'</div></div></div>'+
+        (p.popular?'<span style="background:var(--blue);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:8px">الأشهر</span>':'')+
+      '</div>'+img+
+      '<div style="font-size:22px;font-weight:900;color:var(--green);margin-bottom:8px">'+Number(p.price).toLocaleString()+' IQD<span style="font-size:11px;color:var(--muted);font-weight:400">/'+( p.period||'شهر')+'</span></div>'+
+      '<div style="margin-bottom:10px">'+feat+'</div>'+
+      '<div style="display:flex;gap:8px"><button class="btn sm" onclick="openEditPlanModal('+i+')">✏️ تعديل</button><button class="btn sm red" onclick="deletePlan('+i+')">🗑</button></div>'+
+    '</div>';
+  }).join('');
+}
+function addNewPlan(){
+  var plans=getPlans();
+  plans.push({id:'plan'+Date.now(),name:'باقة جديدة',price:5000,period:'شهر',icon:'💎',description:'',color:'#1b8ef8',image:'',features:[]});
+  savePlansData(plans); renderPlansPage();
+  setTimeout(function(){openEditPlanModal(plans.length-1);},100);
+}
+function openEditPlanModal(index){
+  var plans=getPlans();var p=plans[index];if(!p)return;
+  var existing=document.getElementById('editPlanModal');if(existing)existing.remove();
+  var modal=document.createElement('div');
+  modal.className='modal-overlay open';modal.id='editPlanModal';
+  modal.innerHTML='<div class="modal" style="max-width:520px">'+
+    '<div class="modal-header"><h2>✏️ تعديل الباقة</h2><button class="close-x" onclick="document.getElementById(\'editPlanModal\').remove()">✕</button></div>'+
+    '<div class="modal-body">'+
+    '<div class="form-row">'+
+      '<div class="form-group"><label class="form-label">اسم الباقة</label><input class="form-control" id="ep-name" value="'+p.name+'"></div>'+
+      '<div class="form-group"><label class="form-label">الأيقونة</label><input class="form-control" id="ep-icon" value="'+(p.icon||'💎')+'" style="font-size:18px;text-align:center"></div>'+
+    '</div>'+
+    '<div class="form-row">'+
+      '<div class="form-group"><label class="form-label">السعر (IQD)</label><input class="form-control" id="ep-price" type="number" value="'+(p.price||0)+'"></div>'+
+      '<div class="form-group"><label class="form-label">الفترة</label><select class="form-control" id="ep-period">'+
+        '<option value="شهر" '+(p.period==='شهر'?'selected':'')+'>شهر</option>'+
+        '<option value="أسبوع" '+(p.period==='أسبوع'?'selected':'')+'>أسبوع</option>'+
+        '<option value="سنة" '+(p.period==='سنة'?'selected':'')+'>سنة</option>'+
+      '</select></div>'+
+    '</div>'+
+    '<div class="form-group"><label class="form-label">الوصف</label><input class="form-control" id="ep-desc" value="'+(p.description||'')+'"></div>'+
+    '<div class="form-row">'+
+      '<div class="form-group"><label class="form-label">لون الباقة</label><input class="form-control" id="ep-color" type="color" value="'+(p.color||'#1b8ef8')+'" style="height:42px;cursor:pointer"></div>'+
+      '<div class="form-group" style="display:flex;flex-direction:column;justify-content:flex-end"><label class="form-label" style="display:flex;align-items:center;gap:8px;cursor:pointer">'+
+        '<input type="checkbox" id="ep-popular" '+(p.popular?'checked':'')+' style="width:16px;height:16px"> الأشهر شيوعاً</label></div>'+
+    '</div>'+
+    '<div class="form-group"><label class="form-label">📷 صورة الباقة</label>'+
+      '<div class="img-upload-box" id="epImgBox" onclick="document.getElementById(\'epImgFile\').click()" style="aspect-ratio:2/1;min-height:80px">'+
+        '<input type="file" id="epImgFile" accept="image/*" style="display:none" onchange="previewImg(this,\'epImgBox\',\'ep-image\',\'epImgPreview\')">'+
+        '<div id="epImgPreview">'+(p.image?'<img class="preview-img" src="'+p.image+'">':'')+'</div>'+
+        '<div style="text-align:center;z-index:1;position:relative"><div style="font-size:24px">📷</div><div style="font-size:12px;color:var(--muted)">رفع صورة</div></div>'+
+        '<div class="img-overlay">🔄 تغيير</div>'+
+      '</div>'+
+      '<input type="hidden" id="ep-image" value="'+(p.image||'')+'">'+
+      '<input class="form-control" id="ep-image-url" type="url" placeholder="أو رابط URL" style="margin-top:8px" value="'+(p.image&&!p.image.startsWith('data:')?p.image:'')+'" oninput="previewUrl(this.value,\'epImgPreview\',\'epImgBox\');document.getElementById(\'ep-image\').value=this.value">'+
+    '</div>'+
+    '<div class="form-group"><label class="form-label">المميزات (سطر لكل ميزة)</label>'+
+      '<textarea class="form-control" id="ep-features" rows="4" placeholder="وصول كامل&#10;دعم 24/7">'+(p.features||[]).join('\n')+'</textarea></div>'+
+    '<button class="btn green" style="width:100%;padding:12px;margin-top:4px" onclick="saveEditPlan('+index+')">💾 حفظ الباقة</button>'+
+    '</div></div>';
+  document.body.appendChild(modal);
+  modal.addEventListener('click',function(e){if(e.target===modal)modal.remove();});
+}
+function saveEditPlan(index){
+  var plans=getPlans();if(!plans[index])return;
+  var name=document.getElementById('ep-name').value.trim();
+  if(!name){showToast('أدخل اسم الباقة','error');return;}
+  var imgData=document.getElementById('ep-image').value.trim();
+  plans[index]=Object.assign({},plans[index],{name:name,icon:document.getElementById('ep-icon').value.trim()||'💎',price:parseInt(document.getElementById('ep-price').value)||0,period:document.getElementById('ep-period').value,description:document.getElementById('ep-desc').value.trim(),color:document.getElementById('ep-color').value,popular:document.getElementById('ep-popular').checked,image:imgData,features:document.getElementById('ep-features').value.split('\n').map(function(f){return f.trim();}).filter(Boolean)});
+  savePlansData(plans); renderPlansPage();
+  document.getElementById('editPlanModal')&&document.getElementById('editPlanModal').remove();
+  showToast('✅ تم حفظ الباقة','success');
+}
+function deletePlan(index){
+  showConfirm('حذف الباقة','حذف هذه الباقة؟','🗑️',function(){
+    var plans=getPlans();plans.splice(index,1);savePlansData(plans);renderPlansPage();showToast('تم الحذف','success');
+  });
+}
+
+// ===== SETTINGS =====
+function getWhatsapp(){return localStorage.getItem('casper_whatsapp')||'9647715240130';}
+function loadSettings(){
+  document.getElementById('settingStoreName').value=localStorage.getItem('casper_store_name')||'كاسبر';
+  document.getElementById('settingWhatsapp').value=getWhatsapp();
+  document.getElementById('settingZaincash').value=localStorage.getItem('casper_zaincash')||'';
+  document.getElementById('settingSupportMsg').value=localStorage.getItem('casper_support_msg')||'مرحباً، أحتاج مساعدة';
+}
+function saveSettings(){
+  var newPass=document.getElementById('newAdminPass').value.trim();
+  if(newPass&&newPass.length>=4)localStorage.setItem(ADMIN_PASS_KEY,newPass);
+  localStorage.setItem('casper_store_name',document.getElementById('settingStoreName').value||'كاسبر');
+  localStorage.setItem('casper_whatsapp',document.getElementById('settingWhatsapp').value||'');
+  localStorage.setItem('casper_zaincash',document.getElementById('settingZaincash').value||'');
+  localStorage.setItem('casper_support_msg',document.getElementById('settingSupportMsg').value||'');
+  var settings={store_name:localStorage.getItem('casper_store_name'),whatsapp:localStorage.getItem('casper_whatsapp'),zaincash:localStorage.getItem('casper_zaincash'),support_msg:localStorage.getItem('casper_support_msg')};
+  fbSave('settings',settings);
+  fbSave('plans',getPlans());
+  showToast('✅ تم حفظ الإعدادات','success');
+}
+function testWhatsapp(){window.open('https://wa.me/'+getWhatsapp().replace(/[^0-9]/g,'')+'?text='+encodeURIComponent('اختبار واتساب كاسبر ✅'),'_blank');}
+
+// ===== SAVE / CLEAR =====
+function saveGames(){var clean=games.filter(function(g){return g&&g.name;});lsSet(KEYS.games,clean);var r=fbRef('casper/games');if(r)r.set(clean);}
+function saveAccess(){var clean=accessList.filter(function(a){return a&&a.name;});lsSet(KEYS.access,clean);var r=fbRef('casper/access');if(r)r.set(clean);}
+function saveSubs(){var clean=subs.filter(function(s){return s&&s.id;});lsSet(KEYS.subs,clean);var r=fbRef('casper/subs');if(r)r.set(clean);}
+function confirmClear(what){
+  var msgs={orders:['حذف الطلبات','حذف جميع الطلبات؟'],games:['حذف الألعاب','حذف جميع الألعاب؟'],all:['إعادة الضبط','حذف كل البيانات؟']};
+  showConfirm(msgs[what][0],msgs[what][1],'⚠️',function(){
+    if(what==='orders'||what==='all'){subs=[];saveSubs();updateBadges();}
+    if(what==='games'||what==='all'){games=[];saveGames();}
+    if(what==='all'){accessList=[];saveAccess();}
+    refreshPage(); showToast('تم','success');
+  });
+}
+
+// ===== CONFIRM =====
+function showConfirm(title,msg,icon,action){
+  document.getElementById('confirmTitle').textContent=title;
+  document.getElementById('confirmMsg').textContent=msg;
+  document.getElementById('confirmIcon').textContent=icon||'⚠️';
+  confirmAction=action;
+  document.getElementById('confirmModal').classList.add('open');
+}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.getElementById('confirmOkBtn').onclick=function(){if(confirmAction)confirmAction();closeModal('confirmModal');confirmAction=null;};
+
+// ===== HELPERS =====
+function planLabel(p){var plans=getPlans();var found=plans.find(function(x){return x.id===p;});return found?found.name:p||'';}
+function formatDate(d){try{return new Date(d).toLocaleDateString('ar-IQ',{year:'numeric',month:'short',day:'numeric'});}catch(e){return d;}}
+function showToast(msg,type){var c=document.getElementById('toastContainer');var t=document.createElement('div');t.className='toast '+(type||'success');t.textContent=msg;c.appendChild(t);setTimeout(function(){t.remove();},3500);}
+['editModal','accessModal'].forEach(function(id){document.getElementById(id).addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');});});
+
+checkAdminLogin();
+
+</script>
+
+</body>
+</html>
